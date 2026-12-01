@@ -169,14 +169,15 @@ def _build_personnel() -> List[Dict[str, Any]]:
     roster.append({
         "id": "p-dnc-01",
         "externalId": str(emp_num),
-        "firstName": "Jamal",
-        "lastName": "Washington",
+        "firstName": "Marcus",
+        "lastName": "Vance",
         "phone": "+17785559919",
-        "email": "jamal.washington@guardteck.com",
+        "email": "marcus.vance@guardteck.com",
         "region": "Burnaby",
         "trainedSites": ["FFF"],
         "status": "DNC_DO_NOT_CALL",
         "dncFlag": True,
+        "dncReason": "Requested DNC opt-out via previous automated outreach",
         "eligibilityCodes": ["ST"],
         "guardActive": False,
         "reliabilityScore": 0.81,
@@ -874,6 +875,128 @@ def toggle_dnc(person_id: str):
 @app.get("/api/v1/dashboard/calls")
 def get_calls():
     return call_logs
+
+
+def _format_outcome_label(code: str) -> str:
+    mapping = {
+        "TENTATIVE_ACCEPT": "Tentative Accept",
+        "DECLINE": "Declined",
+        "NO_ANSWER": "No Answer",
+        "VOICEMAIL_LEFT": "Voicemail",
+        "CALLBACK_REQUESTED": "Callback Requested",
+        "DNC_REQUEST": "DNC Opt-Out",
+    }
+    return mapping.get(code, code)
+
+
+@app.post("/webhook/retell-call-complete")
+async def retell_call_complete(req: Request):
+    data = await req.json()
+    call_id = data.get("call_id") or f"call_wh_{int(time.time() * 1000)}"
+    duration_ms = data.get("duration_ms") or 0
+    duration_seconds = round(duration_ms / 1000)
+    dyn = data.get("retell_llm_dynamic_variables") or {}
+    analysis = data.get("call_analysis") or {}
+    custom = analysis.get("custom_analysis_data") or {}
+    outcome = custom.get("outcome_code") or "INCONCLUSIVE"
+
+    shift_ref = dyn.get("shift_id", "")
+    person_ref = dyn.get("person_id", "")
+    shift = next((s for s in shifts if s["id"] == shift_ref or s["externalId"] == shift_ref), None)
+    person = next((p for p in persons if p["id"] == person_ref or p["externalId"] == person_ref), None)
+
+    existing_call = next(
+        (c for c in call_logs if c.get("retellCallId") == call_id or c["id"] == call_id),
+        None,
+    )
+    if existing_call and existing_call.get("status") == "COMPLETED":
+        return {
+            "status": "already_processed",
+            "callId": call_id,
+            "outcome": outcome,
+            "shiftId": existing_call["shiftId"],
+        }
+
+    transcript_items = data.get("transcript") or []
+    if transcript_items:
+        transcript_text = "\n".join(f"{t.get('role', 'Speaker')}: {t.get('content', '')}" for t in transcript_items)
+    else:
+        transcript_text = f"Call {call_id} completed with outcome {outcome}."
+
+    person_name = (
+        f"{person['firstName']} {person['lastName']}"
+        if person
+        else dyn.get("person_name", "Officer")
+    )
+    summary_text = analysis.get("call_summary") or f"{person_name} call outcome: {_format_outcome_label(outcome)}."
+    log_id = existing_call["id"] if existing_call else f"c-wh-{int(time.time() * 1000)}"
+
+    for ch_idx, lease in list(active_leases.items()):
+        if lease.get("callId") in (log_id, call_id):
+            active_leases.pop(ch_idx, None)
+
+    if existing_call:
+        existing_call["status"] = "COMPLETED"
+        existing_call["outcome"] = _format_outcome_label(outcome)
+        existing_call["durationSeconds"] = duration_seconds
+        existing_call["transcript"] = transcript_text
+        existing_call["summary"] = summary_text
+    else:
+        call_logs.insert(
+            0,
+            {
+                "id": log_id,
+                "shiftId": shift["id"] if shift else shift_ref,
+                "shiftExternalId": shift["externalId"] if shift else shift_ref,
+                "siteCode": shift["siteCode"] if shift else (shift_ref.split("-")[0] if "-" in shift_ref else "AAA"),
+                "personId": person["id"] if person else person_ref,
+                "guardExternalId": person["externalId"] if person else person_ref,
+                "guardName": person_name,
+                "phone": person["phone"] if person else dyn.get("contact_phone", ""),
+                "retellCallId": call_id,
+                "direction": "OUTBOUND",
+                "status": "COMPLETED",
+                "outcome": _format_outcome_label(outcome),
+                "attemptNumber": 1,
+                "durationSeconds": duration_seconds,
+                "eligibilityCodes": person.get("eligibilityCodes", ["ST"]) if person else ["ST"],
+                "guardActive": person["guardActive"] if person else True,
+                "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                "transcript": transcript_text,
+                "summary": summary_text,
+            },
+        )
+
+    if outcome == "TENTATIVE_ACCEPT" and shift and person:
+        shift["status"] = "PENDING_APPROVAL"
+        existing_appr = next((a for a in approvals if a["callLogId"] == log_id), None)
+        if not existing_appr:
+            approvals.insert(
+                0,
+                {
+                    "id": f"appr-wh-{int(time.time() * 1000)}",
+                    "callLogId": log_id,
+                    "shiftId": shift["id"],
+                    "personId": person["id"],
+                    "status": "PENDING",
+                    "dispatcherId": None,
+                    "dispatcherName": None,
+                    "actionTimestamp": None,
+                    "expiresAt": (datetime.now() + timedelta(minutes=20)).isoformat(),
+                },
+            )
+    elif outcome == "DNC_REQUEST" and person:
+        person["dncFlag"] = True
+        person["guardActive"] = False
+        person["status"] = "DNC_DO_NOT_CALL"
+
+    return {
+        "status": "processed",
+        "callId": call_id,
+        "outcome": outcome,
+        "shiftId": shift["id"] if shift else shift_ref,
+    }
+
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 3000))
