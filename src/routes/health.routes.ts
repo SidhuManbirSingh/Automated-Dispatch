@@ -22,15 +22,17 @@ export const healthRoutes: FastifyPluginAsync = async (app: FastifyInstance) => 
   });
 
   app.get("/health/readiness", async (_req, reply) => {
-    const dbStatus = isDbConnected() ? "CONNECTED" : "IN_MEMORY_SIMULATION";
+    const dbStatus = isDbConnected() ? "CONNECTED" : "DISCONNECTED";
     return reply.status(200).send({
-      status: "READY",
+      status: isDbConnected() ? "READY" : "DEGRADED",
       timestamp: new Date().toISOString(),
       database: dbStatus,
+      callingMode: config.CALLING_MODE,
+      notifyMode: config.NOTIFY_MODE,
+      authMode: config.AUTH_MODE,
       maxLines: config.MAX_CONCURRENT_CALLS,
       sipRegion: config.TWILIO_SIP_REGION,
       tollFreePool: true,
-      costCeilingStatus: "HEALTHY",
     });
   });
 };
