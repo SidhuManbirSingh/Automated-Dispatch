@@ -90,6 +90,19 @@
     .btn-danger { background: var(--status-red-bg); color: var(--status-red-text); border-color: var(--status-red-border); }
     .btn-danger:hover:not(:disabled) { background: #fee2e2; }
 
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--brand-blue);
+      font-weight: 700;
+      font-size: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+      text-align: left;
+    }
+    .link-btn:hover { color: var(--brand-blue-hover); }
+
     /* Pills */
     .pill {
       display: inline-flex;
@@ -135,9 +148,9 @@
       border: none;
       cursor: pointer;
     }
-    .nav-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .nav-btn {
-      padding: 8px 13px;
+      padding: 8px 12px;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
@@ -192,7 +205,7 @@
     }
     .auth-title { font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }
     .field-group { display: flex; flex-direction: column; gap: 5px; }
-    .field-label { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .field-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.03em; }
     .field-input, .field-select {
       width: 100%;
       padding: 9px 12px;
@@ -254,6 +267,69 @@
       box-shadow: var(--shadow-card);
     }
 
+    /* Console 2-Section Hub */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .hub-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-surface);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .hub-card:hover { border-color: var(--brand-blue); background: #f0f9ff; }
+    .hub-card-title { font-size: 18px; font-weight: 700; color: var(--text-primary); }
+    .hub-card-sub { font-size: 13.5px; color: var(--text-secondary); margin-top: 3px; }
+
+    /* Excel-Style Filter Bar & Data Table */
+    .excel-bar {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr auto;
+      gap: 12px;
+      align-items: end;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-surface);
+      padding: 14px 18px;
+    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-hairline); border-radius: 12px; background: #ffffff; box-shadow: var(--shadow-card); }
+    table.data-table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+    table.data-table th {
+      background: var(--bg-surface);
+      padding: 11px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-hairline);
+      border-right: 1px solid #ececeb;
+      white-space: nowrap;
+      user-select: none;
+    }
+    table.data-table th.sortable { cursor: pointer; }
+    table.data-table th.sortable:hover { color: var(--brand-blue); background: #efefef; }
+    table.data-table th:last-child, table.data-table td:last-child { border-right: none; }
+    table.data-table td {
+      padding: 11px 13px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      border-right: 1px solid #f2f2f1;
+      vertical-align: middle;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+    table.data-table tbody tr.clickable-row { cursor: pointer; }
+    table.data-table tbody tr.clickable-row:hover { background: #f8fafc; }
+
     /* 7-Day Weekly Schedule Grid */
     .schedule-wrap {
       overflow-x: auto;
@@ -262,12 +338,7 @@
       background: #ffffff;
       box-shadow: var(--shadow-card);
     }
-    .schedule-grid {
-      width: 100%;
-      min-width: 1040px;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
+    .schedule-grid { width: 100%; min-width: 1040px; border-collapse: collapse; table-layout: fixed; }
     .schedule-grid th {
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-hairline);
@@ -289,19 +360,8 @@
       vertical-align: top;
     }
     .schedule-grid tr:last-child td { border-bottom: none; }
-    .band-label-cell {
-      background: var(--bg-surface);
-      font-weight: 700;
-      font-size: 13.5px;
-      color: var(--text-primary);
-    }
-    .band-hours {
-      display: block;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
+    .band-label-cell { background: var(--bg-surface); font-weight: 700; font-size: 13.5px; color: var(--text-primary); }
+    .band-hours { display: block; font-size: 12px; font-weight: 500; color: var(--text-muted); margin-top: 3px; }
     .slot-stack { display: flex; flex-direction: column; gap: 7px; }
     .slot-card {
       width: 100%;
@@ -314,7 +374,6 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
-      transition: transform 0.1s ease, box-shadow 0.12s ease, border-color 0.12s ease;
     }
     .slot-card:hover { box-shadow: 0 2px 6px rgba(20, 19, 20, 0.08); border-color: var(--brand-blue); }
     .slot-card.assigned { background: #ffffff; border-left: 3px solid var(--brand-blue); }
@@ -325,26 +384,12 @@
       border-left: 4px solid #dc2626;
       color: var(--status-red-text);
     }
-    .slot-card.uncovered:hover { background: #fee2e2; }
     .slot-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 11px; font-weight: 600; color: var(--text-muted); }
     .slot-card.uncovered .slot-top { color: var(--status-red-text); }
     .slot-guard { font-size: 13px; font-weight: 700; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .slot-card.uncovered .slot-guard { color: #991b1b; }
 
     /* Alerts & Collapsible Outreach Tree */
-    .line-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 13.5px;
-    }
-    .line-dots { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .alert-list { display: flex; flex-direction: column; gap: 12px; }
     .alert-card {
       background: #ffffff;
@@ -381,103 +426,63 @@
       flex-direction: column;
       gap: 16px;
     }
-    .alert-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .alert-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
-    /* Visual Collapsible Outreach Tree Diagram */
-    .tree-root {
-      background: #ffffff;
+    /* Visual Collapsible Outreach Tree */
+    .tree-root { background: #ffffff; border: 1px solid var(--border-hairline); border-radius: 12px; padding: 16px 18px; }
+    .tree-root-node {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 9px;
+      background: var(--status-blue-bg); color: var(--brand-blue); border: 1px solid var(--status-blue-border);
+      font-weight: 700; font-size: 13.5px;
+    }
+    .tree-branches { margin-left: 18px; padding-left: 18px; border-left: 2px solid #cbd5e1; margin-top: 12px; display: flex; flex-direction: column; gap: 14px; }
+    .tree-branch { position: relative; }
+    .tree-branch::before { content: ''; position: absolute; left: -18px; top: 14px; width: 16px; height: 2px; background: #cbd5e1; }
+    .branch-toggle {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--bg-surface);
+      border: 1px solid var(--border-hairline); border-radius: 9px; padding: 6px 12px;
+      font-size: 13.5px; font-weight: 700; color: var(--text-primary); cursor: pointer;
+    }
+    .tree-leaves { margin-left: 18px; padding-left: 16px; border-left: 2px dashed #cbd5e1; margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+    .tree-leaf {
+      position: relative; background: #ffffff; border: 1px solid var(--border-hairline); border-radius: 10px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .tree-leaf::before { content: ''; position: absolute; left: -16px; top: 50%; width: 14px; height: 2px; background: #cbd5e1; }
+    .tree-leaf.accepted { border-color: #16a34a; background: #f0fdf4; }
+
+    /* Structured Shift Outreach Breakdown Sections */
+    .outreach-sec {
       border: 1px solid var(--border-hairline);
       border-radius: 12px;
-      padding: 16px 18px;
-    }
-    .tree-root-node {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 9px;
-      background: var(--status-blue-bg);
-      color: var(--brand-blue);
-      border: 1px solid var(--status-blue-border);
-      font-weight: 700;
-      font-size: 13.5px;
-    }
-    .tree-branches {
-      margin-left: 18px;
-      padding-left: 18px;
-      border-left: 2px solid #cbd5e1;
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .tree-branch { position: relative; }
-    .tree-branch::before {
-      content: '';
-      position: absolute;
-      left: -18px;
-      top: 14px;
-      width: 16px;
-      height: 2px;
-      background: #cbd5e1;
-    }
-    .branch-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 9px;
-      padding: 6px 12px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-      cursor: pointer;
-    }
-    .branch-toggle:hover { border-color: var(--brand-blue); }
-    .tree-leaves {
-      margin-left: 18px;
-      padding-left: 16px;
-      border-left: 2px dashed #cbd5e1;
-      margin-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .tree-leaf {
-      position: relative;
+      overflow: hidden;
       background: #ffffff;
-      border: 1px solid var(--border-hairline);
-      border-radius: 10px;
-      padding: 10px 12px;
+    }
+    .outreach-sec-head {
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .outreach-sec-head.yes { background: var(--status-green-bg); color: var(--status-green-text); }
+    .outreach-sec-head.no { background: var(--status-red-bg); color: var(--status-red-text); }
+    .outreach-sec-head.didnt { background: var(--status-amber-bg); color: var(--status-amber-text); }
+    .outreach-sec-head.pending { background: var(--bg-surface); color: var(--text-primary); }
+    .outreach-row {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f0f0ef;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       flex-wrap: wrap;
     }
-    .tree-leaf::before {
-      content: '';
-      position: absolute;
-      left: -16px;
-      top: 50%;
-      width: 14px;
-      height: 2px;
-      background: #cbd5e1;
-    }
-    .tree-leaf.accepted { border-color: #16a34a; background: #f0fdf4; }
-    .tree-leaf.calling { border-color: var(--brand-blue); background: #f0f9ff; }
-    .leaf-info { display: flex; flex-direction: column; gap: 2px; }
-    .leaf-name { font-size: 14px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .leaf-meta { font-size: 12.5px; color: var(--text-muted); }
+    .outreach-row:last-child { border-bottom: none; }
 
-    /* Queue & Tables */
+    /* Queue */
     .queue-card {
       background: #ffffff;
       border: 1px solid var(--border-hairline);
@@ -489,23 +494,6 @@
       gap: 20px;
       align-items: center;
     }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border-hairline); border-radius: 12px; background: #ffffff; }
-    table.data-table { width: 100%; border-collapse: collapse; text-align: left; }
-    table.data-table th {
-      background: var(--bg-surface);
-      padding: 10px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      border-bottom: 1px solid var(--border-hairline);
-    }
-    table.data-table td {
-      padding: 10px 12px;
-      font-size: 13.5px;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-    table.data-table tr:last-child td { border-bottom: none; }
 
     /* Modals */
     .modal-backdrop {
@@ -520,7 +508,7 @@
     }
     .modal-dialog {
       width: 100%;
-      max-width: 620px;
+      max-width: 720px;
       background: #ffffff;
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-surface);
@@ -538,54 +526,25 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
-    .modal-body {
-      padding: 18px 20px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .modal-body { padding: 18px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
     .code-pre {
-      background: var(--bg-inverse);
-      color: var(--text-inverse);
-      border-radius: 10px;
-      padding: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12.5px;
-      line-height: 1.55;
-      white-space: pre-wrap;
-      overflow-x: auto;
+      background: var(--bg-inverse); color: var(--text-inverse); border-radius: 10px;
+      padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-x: auto;
     }
 
     /* Footer */
-    .app-footer {
-      border-top: 1px solid var(--border-hairline);
-      background: #ffffff;
-      padding: 16px 0;
-      margin-top: auto;
-    }
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
+    .app-footer { border-top: 1px solid var(--border-hairline); background: #ffffff; padding: 16px 0; margin-top: auto; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); }
     .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
-    .footer-link {
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 500;
-    }
+    .footer-link { background: none; border: none; cursor: pointer; color: var(--text-secondary); font-size: 13px; font-weight: 500; }
     .footer-link:hover { color: var(--brand-blue); text-decoration: underline; }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
+      .hub-grid { grid-template-columns: 1fr; }
+      .excel-bar { grid-template-columns: 1fr; }
       .queue-card { grid-template-columns: 1fr; }
     }
   </style>
@@ -596,13 +555,14 @@
   <header id="appHeader" class="app-header hidden">
     <div class="container header-inner">
       <div class="brand-group">
-        <button type="button" class="brand-title" onclick="navigateTo('/schedule')">GUARDTECK DISPATCH CONSOLE</button>
+        <button type="button" class="brand-title" onclick="navigateTo('/')">GUARDTECK DISPATCH CONSOLE</button>
         <span id="headerSitePill" class="pill pill-blue hidden"></span>
         <span id="headerModePill" class="pill pill-amber">DRY RUN</span>
       </div>
 
       <nav class="nav-bar" aria-label="Main navigation">
-        <button type="button" id="navSite" class="nav-btn" onclick="navigateTo('/site')">Sites</button>
+        <button type="button" id="navConsole" class="nav-btn" onclick="navigateTo('/')">Console</button>
+        <button type="button" id="navScheduling" class="nav-btn" onclick="navigateTo('/scheduling')">Open Shifts</button>
         <button type="button" id="navSchedule" class="nav-btn" onclick="navigateTo('/schedule')">Weekly Schedule</button>
         <button type="button" id="navAlerts" class="nav-btn" onclick="navigateTo('/alerts')">
           Alerts <span id="headerAlertsBadge" class="badge-count badge-red">0</span>
@@ -626,9 +586,7 @@
   <!-- VIEW 1: LOGIN (/login) -->
   <section id="viewLogin" class="center-screen hidden">
     <div class="auth-card">
-      <div>
-        <h1 class="auth-title">GUARDTECK DISPATCH CONSOLE</h1>
-      </div>
+      <h1 class="auth-title">GUARDTECK DISPATCH CONSOLE</h1>
 
       <button type="button" class="btn btn-brand" style="width:100%;" onclick="toggleSsoForm()">
         Sign in with Microsoft
@@ -677,9 +635,7 @@
   <!-- VIEW 2: SITE ACCESS GATE (/site) -->
   <section id="viewSite" class="center-screen hidden">
     <div class="auth-card" style="max-width:540px;">
-      <div>
-        <h1 class="auth-title">Select Assigned Site</h1>
-      </div>
+      <h1 class="auth-title">Select Assigned Site</h1>
       <div id="siteSelectError" class="error-banner hidden"></div>
       <div class="field-group">
         <label for="sitePickerSelect" class="field-label">Authorized Site</label>
@@ -700,7 +656,125 @@
         <button type="button" class="btn btn-outline btn-sm" onclick="hideToast()">Dismiss</button>
       </div>
 
-      <!-- VIEW 3: WEEKLY SITE SCHEDULE (/schedule) -->
+      <!-- VIEW 3: CONSOLE (/) — STRICTLY SCHEDULING + OUTBOUND LINES ONLY -->
+      <section id="viewConsole" class="view-stack hidden">
+        <div class="page-header">
+          <h1 class="page-title">Dispatch Console</h1>
+          <button type="button" class="btn btn-outline btn-sm" onclick="refreshConsole()">Refresh</button>
+        </div>
+
+        <!-- Section 1: Scheduling -->
+        <div class="hub-grid">
+          <button type="button" class="hub-card" onclick="navigateTo('/scheduling')">
+            <div>
+              <div class="hub-card-title">Scheduling — Open Shifts</div>
+              <div id="hubOpenShiftsSub" class="hub-card-sub">Filter open shifts in Excel-style table &amp; inspect per-shift outreach</div>
+            </div>
+            <span id="hubOpenShiftsPill" class="pill pill-red tabular">0 Open</span>
+          </button>
+
+          <button type="button" class="hub-card" onclick="navigateTo('/schedule')">
+            <div>
+              <div class="hub-card-title">Scheduling — Weekly Grid</div>
+              <div id="hubWeeklySub" class="hub-card-sub">7-day 24-hour coverage across Morning, Evening, and Night shifts</div>
+            </div>
+            <span class="pill pill-blue">7-Day View</span>
+          </button>
+        </div>
+
+        <!-- Section 2: Outbound Lines -->
+        <div class="surface-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <h2 style="font-size:18px;font-weight:700;">Outbound Lines</h2>
+              <span id="consoleLinesSummary" class="pill pill-neutral tabular">0 Busy / 5 Lines</span>
+            </div>
+            <span style="font-size:13px;color:var(--text-muted);">Dry-run calls auto-cut when timer expires</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Line</th>
+                  <th>Status</th>
+                  <th>Site</th>
+                  <th>Job ID</th>
+                  <th>Guard</th>
+                  <th>Employee ID</th>
+                  <th>Elapsed</th>
+                  <th>Auto-Cut Timer</th>
+                </tr>
+              </thead>
+              <tbody id="consoleLinesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: OPEN SHIFTS EXCEL-STYLE TABLE (/scheduling) -->
+      <section id="viewScheduling" class="view-stack hidden">
+        <div class="page-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h1 class="page-title">Open Shifts</h1>
+            <span id="openShiftsCountPill" class="pill pill-red tabular">0 Open</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="refreshOpenShifts()">Refresh</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="clearExcelFilters()">Reset Filters</button>
+          </div>
+        </div>
+
+        <div class="excel-bar">
+          <div class="field-group">
+            <label for="excelSiteFilter" class="field-label">Site Filter (Dropdown)</label>
+            <select id="excelSiteFilter" class="field-select" onchange="onExcelFilterChange()"></select>
+          </div>
+          <div class="field-group">
+            <label for="excelBandFilter" class="field-label">Shift Band</label>
+            <select id="excelBandFilter" class="field-select" onchange="onExcelFilterChange()">
+              <option value="ALL">All Bands</option>
+              <option value="MORNING">Morning (0700-1500)</option>
+              <option value="EVENING">Evening (1500-2300)</option>
+              <option value="NIGHT">Night (2300-0700)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="excelStatusFilter" class="field-label">Status</label>
+            <select id="excelStatusFilter" class="field-select" onchange="onExcelFilterChange()">
+              <option value="ALL">All Open</option>
+              <option value="OPEN">Uncovered</option>
+              <option value="DISPATCH_IN_PROGRESS">AI Calling</option>
+              <option value="PENDING_DISPATCHER_APPROVAL">Yes / Pending Approval</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="excelSearchInput" class="field-label">Search</label>
+            <input id="excelSearchInput" type="search" class="field-input" placeholder="Job ID, site, date..." oninput="renderOpenShiftsTable()">
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);padding-bottom:8px;">
+            Click any row or site to view outreach
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="sortable" onclick="sortExcelBy('externalId')">Job ID</th>
+                <th class="sortable" onclick="sortExcelBy('siteCode')">Site (Click to Inspect)</th>
+                <th class="sortable" onclick="sortExcelBy('shiftBand')">Band</th>
+                <th class="sortable" onclick="sortExcelBy('timeWindow')">Date &amp; Hours</th>
+                <th class="sortable" onclick="sortExcelBy('payRateHourly')">Pay</th>
+                <th class="sortable" onclick="sortExcelBy('status')">Outreach Summary</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="openShiftsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 5: WEEKLY SITE SCHEDULE (/schedule) -->
       <section id="viewSchedule" class="view-stack hidden">
         <div class="page-header">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -722,7 +796,7 @@
         </div>
       </section>
 
-      <!-- VIEW 4: ALERTS & COLLAPSIBLE OUTREACH TREE (/alerts) -->
+      <!-- VIEW 6: ALERTS & COLLAPSIBLE OUTREACH TREE (/alerts) -->
       <section id="viewAlerts" class="view-stack hidden">
         <div class="page-header">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -736,23 +810,13 @@
           </div>
         </div>
 
-        <div class="line-strip">
-          <div>
-            <strong>Outbound Calling Pool:</strong>
-            <span id="alertsLinesSummary" class="tabular" style="margin-left:6px;">0 / 5 Busy</span>
-          </div>
-          <div id="alertsLineDots" class="line-dots"></div>
-        </div>
-
         <div id="alertsContainer" class="alert-list"></div>
       </section>
 
-      <!-- VIEW 5: APPROVAL QUEUE (/queue) -->
+      <!-- VIEW 7: APPROVAL QUEUE (/queue) -->
       <section id="viewQueue" class="view-stack hidden">
         <div class="page-header">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <h1 class="page-title">Approval Queue</h1>
-          </div>
+          <h1 class="page-title">Approval Queue</h1>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" id="queueFilterPending" class="btn btn-brand btn-sm" onclick="setQueueFilter('PENDING')">Pending</button>
             <button type="button" id="queueFilterAll" class="btn btn-outline btn-sm" onclick="setQueueFilter('ALL')">All</button>
@@ -765,7 +829,7 @@
         <div class="surface-card" style="margin-top:8px;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px;flex-wrap:wrap;">
             <h2 style="font-size:17px;font-weight:700;">Confirmation Notifications (Teams &amp; Outlook)</h2>
-            <span id="notifCountPill" class="pill pill-neutral tabular">0 Sent</span>
+            <span id="notifCountPill" class="pill pill-neutral tabular">0 Logged</span>
           </div>
           <div class="table-wrap">
             <table class="data-table">
@@ -793,7 +857,8 @@
     <div class="container footer-inner">
       <span>&copy; <span id="footerYear"></span> GUARDTECK DISPATCH CONSOLE</span>
       <div class="footer-links">
-        <button type="button" class="footer-link" onclick="navigateTo('/site')">Sites</button>
+        <button type="button" class="footer-link" onclick="navigateTo('/')">Console</button>
+        <button type="button" class="footer-link" onclick="navigateTo('/scheduling')">Open Shifts</button>
         <button type="button" class="footer-link" onclick="navigateTo('/schedule')">Weekly Schedule</button>
         <button type="button" class="footer-link" onclick="navigateTo('/alerts')">Alerts</button>
         <button type="button" class="footer-link" onclick="navigateTo('/queue')">Approval Queue</button>
@@ -801,7 +866,21 @@
     </div>
   </footer>
 
-  <!-- MODAL 1: SHIFT SLOT ACTION MODAL -->
+  <!-- MODAL 1: STRUCTURED SHIFT OUTREACH MODAL (YES / NO / DIDN'T PICK UP) -->
+  <div id="outreachModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" onclick="handleBackdrop(event, 'outreachModal')">
+    <div class="modal-dialog" style="max-width:780px;">
+      <div class="modal-header">
+        <div>
+          <h2 id="outreachModalTitle" style="font-size:18px;font-weight:700;">Shift Outreach</h2>
+          <div id="outreachModalSub" style="font-size:13px;color:var(--text-secondary);margin-top:2px;"></div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeOutreachModal()">Close</button>
+      </div>
+      <div id="outreachModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: SHIFT SLOT ACTION MODAL -->
   <div id="slotModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" onclick="handleBackdrop(event, 'slotModal')">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -812,7 +891,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: MANUAL CALL / MANUAL OVERRIDE MODAL -->
+  <!-- MODAL 3: MANUAL CALL / MANUAL OVERRIDE MODAL -->
   <div id="manualModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" onclick="handleBackdrop(event, 'manualModal')">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -823,7 +902,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: TRANSCRIPT / NOTIFICATION PAYLOAD VIEWER -->
+  <!-- MODAL 4: TRANSCRIPT / PAYLOAD VIEWER -->
   <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" onclick="handleBackdrop(event, 'detailModal')">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -844,7 +923,11 @@
     const state = {
       user: null,
       sites: [],
-      activeSite: localStorage.getItem(SITE_KEY) || '',
+      activeSite: localStorage.getItem(SITE_KEY) || 'AAA',
+      excelSite: 'AAA',
+      excelSortCol: 'externalId',
+      excelSortDir: 'asc',
+      openShifts: [],
       schedule: null,
       alertsData: null,
       lines: null,
@@ -854,6 +937,8 @@
       queueFilter: 'PENDING',
       expandedAlertIds: new Set(),
       collapsedBranches: new Set(),
+      activeOutreachShiftId: null,
+      outreachShowRemaining: false,
       pollTimer: null
     };
 
@@ -871,7 +956,6 @@
       localStorage.removeItem(USER_KEY);
       localStorage.removeItem(SITE_KEY);
       state.user = null;
-      state.activeSite = '';
       stopPolling();
       navigateTo('/login', true);
     }
@@ -912,7 +996,7 @@
           })
         });
         saveAuth(res.token, res.user);
-        navigateTo('/site');
+        navigateTo('/');
       } catch (err) {
         errEl.textContent = err.message;
         errEl.classList.remove('hidden');
@@ -932,7 +1016,7 @@
           })
         });
         saveAuth(res.token, res.user);
-        navigateTo('/site');
+        navigateTo('/');
       } catch (err) {
         errEl.textContent = err.message;
         errEl.classList.remove('hidden');
@@ -944,9 +1028,7 @@
       let path = urlObj.pathname;
       const token = getToken();
       if (!token && path !== '/login') path = '/login';
-      else if (token && path === '/login') path = state.activeSite ? '/schedule' : '/site';
-      else if (token && path === '/') path = state.activeSite ? '/schedule' : '/site';
-      else if (token && !state.activeSite && (path === '/schedule' || path === '/alerts')) path = '/site';
+      else if (token && path === '/login') path = '/';
 
       const openAlertParam = urlObj.searchParams.get('open');
       if (openAlertParam) state.expandedAlertIds.add(openAlertParam);
@@ -969,23 +1051,14 @@
       const header = document.getElementById('appHeader');
       const main = document.getElementById('appMain');
       const footer = document.getElementById('appFooter');
-      const viewLogin = document.getElementById('viewLogin');
-      const viewSite = document.getElementById('viewSite');
-      const viewSchedule = document.getElementById('viewSchedule');
-      const viewAlerts = document.getElementById('viewAlerts');
-      const viewQueue = document.getElementById('viewQueue');
-
-      viewLogin.classList.add('hidden');
-      viewSite.classList.add('hidden');
-      viewSchedule.classList.add('hidden');
-      viewAlerts.classList.add('hidden');
-      viewQueue.classList.add('hidden');
+      const views = ['viewLogin', 'viewSite', 'viewConsole', 'viewScheduling', 'viewSchedule', 'viewAlerts', 'viewQueue'];
+      views.forEach(id => document.getElementById(id).classList.add('hidden'));
 
       if (!token || !user || path === '/login') {
         header.classList.add('hidden');
         main.classList.add('hidden');
         footer.classList.add('hidden');
-        viewLogin.classList.remove('hidden');
+        document.getElementById('viewLogin').classList.remove('hidden');
         stopPolling();
         return;
       }
@@ -997,38 +1070,47 @@
       document.getElementById('adminResetBtn').classList.toggle('hidden', user.role !== 'ADMIN');
 
       const sitePill = document.getElementById('headerSitePill');
-      if (state.activeSite) {
-        sitePill.textContent = 'Site ' + state.activeSite;
-        sitePill.classList.remove('hidden');
-      } else {
-        sitePill.classList.add('hidden');
-      }
+      sitePill.textContent = 'Site ' + (state.activeSite || 'AAA');
+      sitePill.classList.remove('hidden');
 
-      ['navSite', 'navSchedule', 'navAlerts', 'navQueue'].forEach(id => document.getElementById(id).classList.remove('active'));
+      ['navConsole', 'navScheduling', 'navSchedule', 'navAlerts', 'navQueue'].forEach(id =>
+        document.getElementById(id).classList.remove('active')
+      );
 
       if (path === '/site') {
         main.classList.add('hidden');
-        viewSite.classList.remove('hidden');
-        document.getElementById('navSite').classList.add('active');
+        document.getElementById('viewSite').classList.remove('hidden');
         stopPolling();
         loadSitesForGate();
+      } else if (path === '/scheduling') {
+        main.classList.remove('hidden');
+        document.getElementById('viewScheduling').classList.remove('hidden');
+        document.getElementById('navScheduling').classList.add('active');
+        refreshOpenShifts();
+        startPolling();
+      } else if (path === '/schedule') {
+        main.classList.remove('hidden');
+        document.getElementById('viewSchedule').classList.remove('hidden');
+        document.getElementById('navSchedule').classList.add('active');
+        refreshSchedule();
+        startPolling();
       } else if (path === '/alerts') {
         main.classList.remove('hidden');
-        viewAlerts.classList.remove('hidden');
+        document.getElementById('viewAlerts').classList.remove('hidden');
         document.getElementById('navAlerts').classList.add('active');
         refreshAlerts();
         startPolling();
       } else if (path === '/queue') {
         main.classList.remove('hidden');
-        viewQueue.classList.remove('hidden');
+        document.getElementById('viewQueue').classList.remove('hidden');
         document.getElementById('navQueue').classList.add('active');
         refreshQueue();
         startPolling();
       } else {
         main.classList.remove('hidden');
-        viewSchedule.classList.remove('hidden');
-        document.getElementById('navSchedule').classList.add('active');
-        refreshSchedule();
+        document.getElementById('viewConsole').classList.remove('hidden');
+        document.getElementById('navConsole').classList.add('active');
+        refreshConsole();
         startPolling();
       }
     }
@@ -1036,16 +1118,335 @@
     function startPolling() {
       stopPolling();
       state.pollTimer = setInterval(() => {
-        const p = window.location.pathname;
         if (!getToken()) return;
-        if (p === '/alerts') refreshAlerts(true);
+        const p = window.location.pathname;
+        if (state.activeOutreachShiftId) refreshOutreachModal(true);
+        if (p === '/') refreshConsole(true);
+        else if (p === '/scheduling') refreshOpenShifts(true);
+        else if (p === '/alerts') refreshAlerts(true);
         else if (p === '/schedule') refreshSchedule(true);
         else if (p === '/queue') refreshQueue(true);
-      }, 2500);
+      }, 2000);
     }
 
     function stopPolling() {
       if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
+    }
+
+    function updateHeaderBadges(openAlerts, pendingApprovals, modes) {
+      if (typeof openAlerts === 'number') document.getElementById('headerAlertsBadge').textContent = openAlerts;
+      if (typeof pendingApprovals === 'number') document.getElementById('headerQueueBadge').textContent = pendingApprovals;
+      if (modes && modes.callingMode) {
+        const pill = document.getElementById('headerModePill');
+        pill.textContent = modes.callingMode === 'mock' ? 'DRY RUN' : 'LIVE';
+        pill.className = 'pill ' + (modes.callingMode === 'mock' ? 'pill-amber' : 'pill-green');
+      }
+    }
+
+    /* CONSOLE (/) — STRICTLY SCHEDULING + OUTBOUND LINES */
+    async function refreshConsole(silent = false) {
+      try {
+        const [linesData, openShifts, alertsData, approvals] = await Promise.all([
+          apiFetch('/api/v1/lines'),
+          apiFetch('/api/v1/open-shifts?site=' + encodeURIComponent(state.activeSite || 'AAA')),
+          apiFetch('/api/v1/sites/' + encodeURIComponent(state.activeSite || 'AAA') + '/alerts'),
+          apiFetch('/api/v1/approvals')
+        ]);
+        state.lines = linesData;
+        state.openShifts = openShifts;
+        state.alertsData = alertsData;
+        state.approvals = approvals;
+        updateHeaderBadges(alertsData.counts.active, approvals.filter(a => a.status === 'PENDING').length, { callingMode: alertsData.callingMode });
+        renderConsole();
+      } catch (err) {
+        if (!silent) showToast(err.message);
+      }
+    }
+
+    function renderConsole() {
+      document.getElementById('hubOpenShiftsPill').textContent = state.openShifts.length + ' Open (' + (state.activeSite || 'AAA') + ')';
+      if (!state.lines) return;
+      document.getElementById('consoleLinesSummary').textContent = state.lines.activeCount + ' Busy / ' + state.lines.totalChannels + ' Lines';
+      const tbody = document.getElementById('consoleLinesBody');
+      tbody.innerHTML = state.lines.lines.map(l => {
+        const isBusy = l.status === 'Busy';
+        const jobCell = isBusy && l.shiftExternalId
+          ? `<button type="button" class="link-btn tabular" onclick="openShiftOutreachModal('${escapeAttr(l.shiftId)}')">${escapeHtml(l.shiftExternalId)}</button>`
+          : '—';
+        return `
+          <tr>
+            <td><strong>${escapeHtml(l.lineLabel)}</strong></td>
+            <td><span class="pill ${isBusy ? 'pill-green' : 'pill-neutral'}">${escapeHtml(l.status)}</span></td>
+            <td>${isBusy && l.siteCode ? `<span class="pill pill-blue">${escapeHtml(l.siteCode)}</span>` : '—'}</td>
+            <td>${jobCell}</td>
+            <td>${isBusy ? escapeHtml(l.guardName) : '—'}</td>
+            <td class="tabular">${isBusy ? escapeHtml(l.guardExternalId) : '—'}</td>
+            <td class="tabular">${isBusy ? (l.durationSeconds + 's') : '—'}</td>
+            <td class="tabular">${isBusy && typeof l.remainingSeconds === 'number' ? ('<span class="pill pill-amber">Cuts in ' + l.remainingSeconds + 's</span>') : '—'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /* OPEN SHIFTS EXCEL-STYLE TABLE (/scheduling) */
+    async function refreshOpenShifts(silent = false) {
+      try {
+        if (state.sites.length === 0) {
+          state.sites = await apiFetch('/api/v1/sites');
+        }
+        syncExcelSiteDropdown();
+        const siteQ = state.excelSite || 'AAA';
+        const bandQ = document.getElementById('excelBandFilter').value || 'ALL';
+        const statusQ = document.getElementById('excelStatusFilter').value || 'ALL';
+        const [shifts, alertsData, approvals] = await Promise.all([
+          apiFetch('/api/v1/open-shifts?site=' + encodeURIComponent(siteQ) + '&band=' + encodeURIComponent(bandQ) + '&status=' + encodeURIComponent(statusQ)),
+          apiFetch('/api/v1/sites/' + encodeURIComponent(state.activeSite || 'AAA') + '/alerts'),
+          apiFetch('/api/v1/approvals')
+        ]);
+        state.openShifts = shifts;
+        state.alertsData = alertsData;
+        state.approvals = approvals;
+        updateHeaderBadges(alertsData.counts.active, approvals.filter(a => a.status === 'PENDING').length, { callingMode: alertsData.callingMode });
+        renderOpenShiftsTable();
+      } catch (err) {
+        if (!silent) showToast(err.message);
+      }
+    }
+
+    function syncExcelSiteDropdown() {
+      const sel = document.getElementById('excelSiteFilter');
+      if (sel.options.length > 0) return;
+      sel.innerHTML = '<option value="ALL">All Sites (6)</option>' +
+        state.sites.map(s => `<option value="${escapeAttr(s.code)}">${escapeHtml(s.code + ' — ' + s.name)} (${s.guardCount} Guards)</option>`).join('');
+      sel.value = state.excelSite || 'AAA';
+    }
+
+    function onExcelFilterChange() {
+      state.excelSite = document.getElementById('excelSiteFilter').value || 'AAA';
+      refreshOpenShifts();
+    }
+
+    function clearExcelFilters() {
+      state.excelSite = 'AAA';
+      document.getElementById('excelSiteFilter').value = 'AAA';
+      document.getElementById('excelBandFilter').value = 'ALL';
+      document.getElementById('excelStatusFilter').value = 'ALL';
+      document.getElementById('excelSearchInput').value = '';
+      refreshOpenShifts();
+    }
+
+    function sortExcelBy(col) {
+      if (state.excelSortCol === col) {
+        state.excelSortDir = state.excelSortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        state.excelSortCol = col;
+        state.excelSortDir = 'asc';
+      }
+      renderOpenShiftsTable();
+    }
+
+    function renderOpenShiftsTable() {
+      const q = (document.getElementById('excelSearchInput').value || '').trim().toLowerCase();
+      let rows = state.openShifts.filter(s => {
+        if (!q) return true;
+        return (s.externalId + ' ' + s.siteCode + ' ' + s.siteName + ' ' + s.shiftBand + ' ' + s.timeWindow).toLowerCase().includes(q);
+      });
+
+      const col = state.excelSortCol;
+      const dir = state.excelSortDir === 'asc' ? 1 : -1;
+      rows = rows.slice().sort((a, b) => {
+        const av = a[col]; const bv = b[col];
+        if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * dir;
+        return String(av || '').localeCompare(String(bv || '')) * dir;
+      });
+
+      document.getElementById('openShiftsCountPill').textContent = rows.length + ' Open';
+      const tbody = document.getElementById('openShiftsBody');
+      if (rows.length === 0) {
+        const chosenSite = state.excelSite === 'ALL' ? 'selected filters' : ('Site ' + state.excelSite);
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-secondary);padding:26px;">No open shifts for ${escapeHtml(chosenSite)}. MVP active shifts are seeded under Site AAA.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(s => {
+        const c = s.counts;
+        const summaryBadges = c.totalCalled === 0 && c.queuedCount === 0
+          ? '<span class="pill pill-red">Uncovered · Not Called</span>'
+          : `<div style="display:flex;gap:5px;flex-wrap:wrap;">
+               <span class="pill pill-neutral tabular">Called: ${c.totalCalled}</span>
+               ${c.yesCount > 0 ? `<span class="pill pill-green tabular">Yes: ${c.yesCount}</span>` : ''}
+               ${c.noCount > 0 ? `<span class="pill pill-red tabular">No: ${c.noCount}</span>` : ''}
+               ${c.didntPickCount > 0 ? `<span class="pill pill-amber tabular">No Ans: ${c.didntPickCount}</span>` : ''}
+             </div>`;
+        const aiBtn = s.status === 'DISPATCH_IN_PROGRESS'
+          ? `<button type="button" class="btn btn-outline btn-sm" onclick="event.stopPropagation();openShiftOutreachModal('${escapeAttr(s.id)}')">Calling Live</button>`
+          : `<button type="button" class="btn btn-green btn-sm" onclick="event.stopPropagation();startAiFromShift('${escapeAttr(s.id)}')">Start AI Calling</button>`;
+
+        return `
+          <tr class="clickable-row" onclick="openShiftOutreachModal('${escapeAttr(s.id)}')">
+            <td class="tabular"><button type="button" class="link-btn" onclick="event.stopPropagation();openShiftOutreachModal('${escapeAttr(s.id)}')">${escapeHtml(s.externalId)}</button></td>
+            <td>
+              <span class="pill" style="background:${s.siteColorBg};color:${s.siteColorText};border-color:${s.siteColorBorder};margin-right:6px;">${escapeHtml(s.siteCode)}</span>
+              <button type="button" class="link-btn" onclick="event.stopPropagation();openShiftOutreachModal('${escapeAttr(s.id)}')">${escapeHtml(s.siteName)}</button>
+            </td>
+            <td>${escapeHtml(s.shiftBand)} (Slot ${s.slotIndex})</td>
+            <td class="tabular">${escapeHtml(s.timeWindow)}</td>
+            <td class="tabular"><strong>$${s.payRateHourly.toFixed(2)}</strong>/hr</td>
+            <td>${summaryBadges}</td>
+            <td>
+              <div style="display:flex;gap:6px;">
+                ${aiBtn}
+                <button type="button" class="btn btn-outline btn-sm" onclick="event.stopPropagation();openShiftOutreachModal('${escapeAttr(s.id)}')">Outreach</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function startAiFromShift(shiftId) {
+      try {
+        const res = await apiFetch('/api/v1/shifts/' + encodeURIComponent(shiftId) + '/start-ai', { method: 'POST', body: '{}' });
+        showToast('Started AI calling (' + res.mode.toUpperCase() + ') for ' + res.shiftExternalId + ' — ' + res.queuedCount + ' guards queued.');
+        await openShiftOutreachModal(shiftId);
+        if (window.location.pathname === '/scheduling') await refreshOpenShifts(true);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    /* STRUCTURED SHIFT OUTREACH MODAL (YES / NO / DIDN'T PICK UP) */
+    async function openShiftOutreachModal(shiftId) {
+      state.activeOutreachShiftId = shiftId;
+      document.getElementById('outreachModal').classList.remove('hidden');
+      await refreshOutreachModal(false);
+    }
+
+    function closeOutreachModal() {
+      state.activeOutreachShiftId = null;
+      closeModal('outreachModal');
+    }
+
+    async function refreshOutreachModal(silent = false) {
+      if (!state.activeOutreachShiftId) return;
+      try {
+        const data = await apiFetch('/api/v1/shifts/' + encodeURIComponent(state.activeOutreachShiftId) + '/outreach');
+        renderOutreachModal(data);
+      } catch (err) {
+        if (!silent) showToast(err.message);
+      }
+    }
+
+    function renderOutreachModal(data) {
+      const sh = data.shift;
+      const cnt = data.counts;
+      document.getElementById('outreachModalTitle').textContent = sh.externalId + ' — ' + sh.siteName;
+      document.getElementById('outreachModalSub').textContent = sh.siteCode + ' · ' + sh.shiftBand + ' (Slot ' + sh.slotIndex + ') · ' + sh.timeWindow + ' · $' + sh.payRateHourly.toFixed(2) + '/hr';
+
+      const aiBtn = sh.status === 'ASSIGNED'
+        ? `<span class="pill pill-green">Covered by ${escapeHtml(sh.assignedGuard ? sh.assignedGuard.name : 'Guard')}</span>`
+        : sh.status === 'DISPATCH_IN_PROGRESS'
+          ? `<button type="button" class="btn btn-danger btn-sm" onclick="stopAiForAlert('${escapeAttr(sh.alertId || '')}', true)">Stop AI Calling</button>`
+          : `<button type="button" class="btn btn-green btn-sm" onclick="startAiFromShift('${escapeAttr(sh.id)}')">Start AI Calling</button>`;
+
+      const yesRows = data.yesSection.length === 0
+        ? '<div class="outreach-row" style="color:var(--text-muted);font-size:13.5px;">No Yes responses yet.</div>'
+        : data.yesSection.map(g => `
+            <div class="outreach-row">
+              <div>
+                <strong>${escapeHtml(g.guardName)}</strong> <span class="pill pill-neutral tabular">${escapeHtml(g.guardExternalId)}</span>
+                <div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(g.phone)} &bull; ${escapeHtml(g.summary || '')}</div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                ${g.approvalId && sh.status !== 'ASSIGNED'
+                  ? `<button type="button" class="btn btn-orange btn-sm" onclick="approveFromOutreach('${escapeAttr(g.approvalId)}')">Approve &amp; Send Email</button>`
+                  : (g.approvalStatus === 'APPROVED' ? '<span class="pill pill-green">Approved</span>' : '')}
+                ${g.transcript ? `<button type="button" class="btn btn-outline btn-sm" onclick="showTextModal('Transcript — ${escapeAttr(g.guardName)}', ${JSON.stringify(g.transcript)})">Transcript</button>` : ''}
+              </div>
+            </div>
+          `).join('');
+
+      const noRows = data.noSection.length === 0
+        ? '<div class="outreach-row" style="color:var(--text-muted);font-size:13.5px;">None</div>'
+        : data.noSection.map(g => `
+            <div class="outreach-row">
+              <div><strong>${escapeHtml(g.guardName)}</strong> <span class="pill pill-neutral tabular">${escapeHtml(g.guardExternalId)}</span> <span style="font-size:12.5px;color:var(--text-muted);">${escapeHtml(g.phone)}</span></div>
+              <span class="pill pill-red">Declined</span>
+            </div>
+          `).join('');
+
+      const didntRows = data.didntPickSection.length === 0
+        ? '<div class="outreach-row" style="color:var(--text-muted);font-size:13.5px;">None</div>'
+        : data.didntPickSection.map(g => `
+            <div class="outreach-row">
+              <div><strong>${escapeHtml(g.guardName)}</strong> <span class="pill pill-neutral tabular">${escapeHtml(g.guardExternalId)}</span> <span style="font-size:12.5px;color:var(--text-muted);">${escapeHtml(g.phone)}</span></div>
+              <span class="pill pill-amber">${escapeHtml(g.outcomeLabel)}</span>
+            </div>
+          `).join('');
+
+      const pendingRows = [...data.callingNowSection.map(g => ({ ...g, label: 'Calling Now', cls: 'pill-blue' })),
+        ...data.notYetCalledSection.map(g => ({ ...g, label: g.queuedState, cls: 'pill-neutral' }))];
+      const pendingHtml = pendingRows.slice(0, state.outreachShowRemaining ? 50 : 5).map(g => `
+        <div class="outreach-row">
+          <div><strong>${escapeHtml(g.guardName)}</strong> <span class="pill pill-neutral tabular">${escapeHtml(g.guardExternalId)}</span> <span style="font-size:12.5px;color:var(--text-muted);">${escapeHtml(g.phone)}</span></div>
+          <span class="pill ${g.cls}">${escapeHtml(g.label)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('outreachModalBody').innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--bg-surface);padding:12px 14px;border-radius:12px;border:1px solid var(--border-hairline);">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="pill pill-neutral tabular">Total Called: ${cnt.totalCalled}</span>
+            <span class="pill pill-green tabular">Yes: ${cnt.yes}</span>
+            <span class="pill pill-red tabular">No: ${cnt.no}</span>
+            <span class="pill pill-amber tabular">Didn't Pick Up: ${cnt.didntPick}</span>
+            <span class="pill pill-blue tabular">Calling Now: ${cnt.callingNow}</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${aiBtn}
+            ${sh.status !== 'ASSIGNED' && sh.alertId ? `<button type="button" class="btn btn-brand btn-sm" onclick="closeOutreachModal();openManualAssignModal('${escapeAttr(sh.alertId)}')">Manual Override</button>` : ''}
+          </div>
+        </div>
+
+        <div class="outreach-sec">
+          <div class="outreach-sec-head yes"><span>YES — Ready for Dispatcher Approval (${cnt.yes})</span><span>Approving removes shift from Open Shifts</span></div>
+          ${yesRows}
+        </div>
+
+        <div class="outreach-sec">
+          <div class="outreach-sec-head no"><span>NO — Declined (${cnt.no})</span></div>
+          ${noRows}
+        </div>
+
+        <div class="outreach-sec">
+          <div class="outreach-sec-head didnt"><span>DIDN'T PICK UP — No Answer / Voicemail (${cnt.didntPick})</span></div>
+          ${didntRows}
+        </div>
+
+        <div class="outreach-sec">
+          <div class="outreach-sec-head pending">
+            <span>CALLING NOW &amp; NOT YET CALLED (${cnt.callingNow + cnt.notYetCalled})</span>
+            ${pendingRows.length > 5 ? `<button type="button" class="link-btn" style="font-size:12px;" onclick="state.outreachShowRemaining=!state.outreachShowRemaining;refreshOutreachModal(true)">${state.outreachShowRemaining ? 'Show Less' : 'Show All (' + pendingRows.length + ')'}</button>` : ''}
+          </div>
+          ${pendingHtml || '<div class="outreach-row" style="color:var(--text-muted);font-size:13.5px;">All guards contacted.</div>'}
+        </div>
+      `;
+    }
+
+    async function approveFromOutreach(approvalId) {
+      try {
+        const res = await apiFetch('/api/v1/approvals/action', {
+          method: 'POST',
+          body: JSON.stringify({ action: 'APPROVE', approvalQueueId: approvalId })
+        });
+        closeOutreachModal();
+        showToast('Approved ' + res.assignedGuard + ' for ' + res.shiftExternalId + '. Confirmation email & Teams card (' + res.notifications.mode + ') sent, and shift removed from Open Shifts.');
+        if (window.location.pathname === '/scheduling') await refreshOpenShifts(true);
+        else if (window.location.pathname === '/') await refreshConsole(true);
+        else if (window.location.pathname === '/alerts') await refreshAlerts(true);
+      } catch (err) {
+        showToast(err.message);
+      }
     }
 
     /* SITE ACCESS GATE (/site) */
@@ -1058,9 +1459,7 @@
         sel.innerHTML = state.sites.map(s =>
           `<option value="${escapeAttr(s.code)}">${escapeHtml(s.code + ' — ' + s.name)} (${s.guardCount} Guards)</option>`
         ).join('');
-        if (state.activeSite && state.sites.some(s => s.code === state.activeSite)) {
-          sel.value = state.activeSite;
-        }
+        sel.value = state.activeSite || 'AAA';
         sel.onchange = renderSelectedSiteBox;
         renderSelectedSiteBox();
       } catch (err) {
@@ -1090,38 +1489,24 @@
       try {
         await apiFetch('/api/v1/sites/' + encodeURIComponent(code) + '/access');
         state.activeSite = code;
+        state.excelSite = code;
         localStorage.setItem(SITE_KEY, code);
-        navigateTo('/schedule');
+        navigateTo('/');
       } catch (err) {
         errEl.textContent = err.message;
         errEl.classList.remove('hidden');
       }
     }
 
-    /* WEEKLY SITE SCHEDULE (/schedule) */
+    /* WEEKLY SCHEDULE (/schedule) */
     async function refreshSchedule(silent = false) {
-      if (!state.activeSite) return;
       try {
-        const data = await apiFetch('/api/v1/sites/' + encodeURIComponent(state.activeSite) + '/schedule');
+        const data = await apiFetch('/api/v1/sites/' + encodeURIComponent(state.activeSite || 'AAA') + '/schedule');
         state.schedule = data;
         updateHeaderBadges(data.summary.openAlerts, data.summary.pendingApprovals, data.modes);
         renderScheduleGrid();
       } catch (err) {
         if (!silent) showToast(err.message);
-      }
-    }
-
-    function updateHeaderBadges(openAlerts, pendingApprovals, modes) {
-      if (typeof openAlerts === 'number') {
-        document.getElementById('headerAlertsBadge').textContent = openAlerts;
-      }
-      if (typeof pendingApprovals === 'number') {
-        document.getElementById('headerQueueBadge').textContent = pendingApprovals;
-      }
-      if (modes && modes.callingMode) {
-        const pill = document.getElementById('headerModePill');
-        pill.textContent = modes.callingMode === 'mock' ? 'DRY RUN' : 'LIVE';
-        pill.className = 'pill ' + (modes.callingMode === 'mock' ? 'pill-amber' : 'pill-green');
       }
     }
 
@@ -1157,16 +1542,11 @@
               ? ('UNCOVERED' + (slot.alert ? ' · Alert #' + slot.alert.alertNumber : ''))
               : (slot.assignedGuard ? slot.assignedGuard.name : 'Assigned');
             const lockNote = slot.isPast ? (slot.canEdit ? 'Admin Backdate' : 'Locked') : ('Slot ' + slot.slotIndex);
-            const alertPill = slot.alert && slot.alert.status === 'AI_CALLING'
-              ? '<span style="color:#15803d;font-weight:700;">AI Calling</span>'
-              : (slot.alert && slot.alert.status === 'AWAITING_CONFIRMATION'
-                ? '<span style="color:#9a3412;font-weight:700;">Confirm</span>'
-                : '');
             return `
               <button type="button" class="slot-card ${cls}" onclick="openSlotModal('${escapeAttr(slot.id)}')">
                 <div class="slot-top">
                   <span>${escapeHtml(lockNote)}</span>
-                  ${alertPill || '<span class="tabular">' + escapeHtml(slot.externalId) + '</span>'}
+                  <span class="tabular">${escapeHtml(slot.externalId)}</span>
                 </div>
                 <div class="slot-guard">${escapeHtml(label)}</div>
               </button>
@@ -1203,14 +1583,6 @@
         ? '<div class="error-banner">Historical shift is locked. Only an ADMIN is authorized to modify or backdate past shift records.</div>'
         : (slot.isPast ? '<div class="pill pill-amber" style="align-self:flex-start;">ADMIN Backdate Override Authorized</div>' : '');
 
-      const alertAction = slot.alert && slot.isUncovered
-        ? `<button type="button" class="btn btn-green" onclick="closeModal('slotModal');navigateTo('/alerts?open=${escapeAttr(slot.alert.id)}')">Open Alert #${slot.alert.alertNumber} &amp; AI Outreach</button>`
-        : '';
-
-      const callOffBtn = !slot.isUncovered
-        ? `<button type="button" class="btn btn-danger" ${!slot.canEdit ? 'disabled' : ''} onclick="submitCallOff('${escapeAttr(slot.id)}')">Report Call-Off (Move to Alerts)</button>`
-        : '';
-
       document.getElementById('slotModalBody').innerHTML = `
         <div style="background:var(--bg-surface);border:1px solid var(--border-hairline);border-radius:10px;padding:12px;font-size:13.5px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <div><strong>Window:</strong> <span class="tabular">${escapeHtml(slot.timeWindow)}</span></div>
@@ -1220,8 +1592,8 @@
         </div>
         ${lockedBanner}
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          ${alertAction}
-          ${callOffBtn}
+          ${slot.isUncovered ? `<button type="button" class="btn btn-green" onclick="closeModal('slotModal');openShiftOutreachModal('${escapeAttr(slot.id)}')">Open Outreach &amp; AI Calling</button>` : ''}
+          ${!slot.isUncovered ? `<button type="button" class="btn btn-danger" ${!slot.canEdit ? 'disabled' : ''} onclick="submitCallOff('${escapeAttr(slot.id)}')">Report Call-Off (Move to Alerts)</button>` : ''}
         </div>
         <form style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--border-hairline);padding-top:12px;" onsubmit="submitSlotAssign(event, '${escapeAttr(slot.id)}')">
           <div class="field-group">
@@ -1242,7 +1614,7 @@
       try {
         const res = await apiFetch('/api/v1/shifts/' + encodeURIComponent(shiftId) + '/call-off', { method: 'POST', body: '{}' });
         closeModal('slotModal');
-        showToast('Call-off recorded. Alert #' + res.alert.alertNumber + ' added to Alerts tab.');
+        showToast('Call-off recorded. Alert #' + res.alert.alertNumber + ' added to Open Shifts & Alerts.');
         await refreshSchedule();
       } catch (err) {
         showToast(err.message);
@@ -1259,7 +1631,7 @@
           body: JSON.stringify({ personId, notes })
         });
         closeModal('slotModal');
-        showToast('Assigned ' + res.assignedGuard + ' to ' + res.shiftExternalId + '. Teams & Outlook confirmation (' + res.notifications.mode + ') logged.');
+        showToast('Assigned ' + res.assignedGuard + ' to ' + res.shiftExternalId + '. Confirmation email & Teams card (' + res.notifications.mode + ') sent.');
         await refreshSchedule();
       } catch (err) {
         showToast(err.message);
@@ -1275,18 +1647,14 @@
     }
 
     async function refreshAlerts(silent = false) {
-      if (!state.activeSite) return;
       try {
-        const [alertsData, linesData, approvals] = await Promise.all([
-          apiFetch('/api/v1/sites/' + encodeURIComponent(state.activeSite) + '/alerts'),
-          apiFetch('/api/v1/lines'),
+        const [alertsData, approvals] = await Promise.all([
+          apiFetch('/api/v1/sites/' + encodeURIComponent(state.activeSite || 'AAA') + '/alerts'),
           apiFetch('/api/v1/approvals')
         ]);
         state.alertsData = alertsData;
-        state.lines = linesData;
         state.approvals = approvals;
-        const pendingCount = approvals.filter(a => a.status === 'PENDING').length;
-        updateHeaderBadges(alertsData.counts.active, pendingCount, { callingMode: alertsData.callingMode });
+        updateHeaderBadges(alertsData.counts.active, approvals.filter(a => a.status === 'PENDING').length, { callingMode: alertsData.callingMode });
         renderAlertsView();
       } catch (err) {
         if (!silent) showToast(err.message);
@@ -1308,15 +1676,7 @@
     function renderAlertsView() {
       const data = state.alertsData;
       if (!data) return;
-
       document.getElementById('alertsCountPill').textContent = data.counts.active + ' Active';
-      if (state.lines) {
-        document.getElementById('alertsLinesSummary').textContent = state.lines.activeCount + ' / ' + state.lines.totalChannels + ' Busy';
-        document.getElementById('alertsLineDots').innerHTML = state.lines.lines.map(l =>
-          `<span class="pill ${l.status === 'Busy' ? 'pill-green' : 'pill-neutral'} tabular">${escapeHtml(l.lineLabel)}: ${l.status === 'Busy' ? escapeHtml(l.guardName || 'Busy') : 'Idle'}</span>`
-        ).join('');
-      }
-
       const items = state.alertsFilter === 'ACTIVE'
         ? data.alerts.filter(a => a.status !== 'RESOLVED')
         : data.alerts;
@@ -1338,86 +1698,58 @@
           : a.status === 'AWAITING_CONFIRMATION' ? '<span class="pill pill-amber">Awaiting Confirmation</span>'
           : '<span class="pill pill-red">Uncovered</span>';
 
-        const contactedBranchKey = a.id + ':contacted';
-        const uncontactedBranchKey = a.id + ':uncontacted';
-        const contactedCollapsed = state.collapsedBranches.has(contactedBranchKey);
-        const uncontactedCollapsed = state.collapsedBranches.has(uncontactedBranchKey);
+        const contactedKey = a.id + ':contacted';
+        const uncontactedKey = a.id + ':uncontacted';
+        const contactedCollapsed = state.collapsedBranches.has(contactedKey);
+        const uncontactedCollapsed = state.collapsedBranches.has(uncontactedKey);
 
         let treeHtml = '';
         if (!a.tree.populated) {
-          treeHtml = `
-            <div class="tree-root" style="text-align:center;color:var(--text-secondary);padding:20px;">
-              <strong>Outreach Tree Not Populated Yet</strong>
-              <div style="font-size:13.5px;margin-top:4px;">Press the green <strong>Start AI Calling</strong> button to initiate dry-run calls and grow the outreach tree, or use Manual Override at any time.</div>
-            </div>
-          `;
+          treeHtml = '<div class="tree-root" style="text-align:center;color:var(--text-secondary);padding:20px;">Press the green <strong>Start AI Calling</strong> button to populate the outreach tree, or use Manual Override.</div>';
         } else {
-          const contactedLeaves = a.tree.contacted.length === 0
-            ? '<div style="font-size:13px;color:var(--text-muted);padding:4px 0;">Dialing first wave...</div>'
-            : a.tree.contacted.map(c => {
-                const leafCls = c.outcomeCode === 'TENTATIVE_ACCEPT' ? 'accepted'
-                  : (c.status === 'IN_PROGRESS' || c.status === 'RINGING') ? 'calling' : '';
-                const badgeCls = c.outcomeCode === 'TENTATIVE_ACCEPT' ? 'pill-green'
-                  : c.outcomeCode === 'DECLINE' ? 'pill-red'
-                  : (c.status === 'IN_PROGRESS' || c.status === 'RINGING') ? 'pill-blue'
-                  : 'pill-amber';
-                const confirmBtn = c.approvalId && a.status !== 'RESOLVED'
-                  ? `<button type="button" class="btn btn-orange btn-sm" onclick="confirmApprovalFromAlert('${escapeAttr(c.approvalId)}')">Confirm &amp; Notify</button>`
-                  : '';
-                return `
-                  <div class="tree-leaf ${leafCls}">
-                    <div class="leaf-info">
-                      <div class="leaf-name">
-                        <span>${escapeHtml(c.guardName)}</span>
-                        <span class="pill pill-neutral tabular">${escapeHtml(c.guardExternalId)}</span>
-                        <span class="pill ${badgeCls}">${escapeHtml(c.outcomeLabel)}</span>
-                        <span class="pill pill-neutral">${c.source === 'MANUAL' ? 'Manual' : 'AI'}</span>
-                      </div>
-                      <div class="leaf-meta tabular">${escapeHtml(c.phone)} &bull; ${escapeHtml(c.timestamp)}${c.summary ? ' &bull; ' + escapeHtml(c.summary) : ''}</div>
-                    </div>
-                    <div style="display:flex;gap:6px;align-items:center;">
-                      ${confirmBtn}
-                      ${c.transcript ? `<button type="button" class="btn btn-outline btn-sm" onclick="openTranscriptModal('${escapeAttr(c.guardName)}', '${escapeAttr(c.callLogId)}', '${escapeAttr(a.id)}')">Transcript</button>` : ''}
-                    </div>
-                  </div>
-                `;
-              }).join('');
-
-          const uncontactedLeaves = a.tree.notYetContacted.length === 0
-            ? '<div style="font-size:13px;color:var(--text-muted);padding:4px 0;">All eligible guards contacted.</div>'
-            : a.tree.notYetContacted.map(g => `
-                <div class="tree-leaf">
-                  <div class="leaf-info">
-                    <div class="leaf-name">
-                      <span>${escapeHtml(g.guardName)}</span>
-                      <span class="pill pill-neutral tabular">${escapeHtml(g.guardExternalId)}</span>
-                      <span class="pill pill-neutral">${escapeHtml(g.queuedState)}</span>
-                    </div>
-                    <div class="leaf-meta tabular">${escapeHtml(g.phone)} &bull; ${(g.eligibilityCodes || []).join(', ')}</div>
-                  </div>
-                  ${a.status !== 'RESOLVED' ? `<button type="button" class="btn btn-outline btn-sm" onclick="openManualCallModal('${escapeAttr(a.id)}', '${escapeAttr(g.guardId)}')">Call Manually</button>` : ''}
+          const contactedLeaves = a.tree.contacted.map(c => {
+            const leafCls = c.outcomeCode === 'TENTATIVE_ACCEPT' ? 'accepted' : '';
+            const badgeCls = c.outcomeCode === 'TENTATIVE_ACCEPT' ? 'pill-green'
+              : c.outcomeCode === 'DECLINE' ? 'pill-red'
+              : (c.status === 'IN_PROGRESS' ? 'pill-blue' : 'pill-amber');
+            return `
+              <div class="tree-leaf ${leafCls}">
+                <div>
+                  <strong>${escapeHtml(c.guardName)}</strong> <span class="pill pill-neutral tabular">${escapeHtml(c.guardExternalId)}</span>
+                  <span class="pill ${badgeCls}">${escapeHtml(c.outcomeLabel)}</span>
+                  <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">${escapeHtml(c.phone)} &bull; ${escapeHtml(c.summary || '')}</div>
                 </div>
-              `).join('');
+                <div style="display:flex;gap:6px;">
+                  ${c.approvalId && a.status !== 'RESOLVED' ? `<button type="button" class="btn btn-orange btn-sm" onclick="approveFromOutreach('${escapeAttr(c.approvalId)}')">Approve &amp; Notify</button>` : ''}
+                  ${c.transcript ? `<button type="button" class="btn btn-outline btn-sm" onclick="showTextModal('Transcript — ${escapeAttr(c.guardName)}', ${JSON.stringify(c.transcript)})">Transcript</button>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('') || '<div style="font-size:13px;color:var(--text-muted);">Dialing first wave...</div>';
+
+          const uncontactedLeaves = a.tree.notYetContacted.map(g => `
+            <div class="tree-leaf">
+              <div><strong>${escapeHtml(g.guardName)}</strong> <span class="pill pill-neutral tabular">${escapeHtml(g.guardExternalId)}</span> <span style="font-size:12.5px;color:var(--text-muted);">${escapeHtml(g.phone)}</span></div>
+              <span class="pill pill-neutral">${escapeHtml(g.queuedState)}</span>
+            </div>
+          `).join('') || '<div style="font-size:13px;color:var(--text-muted);">All guards contacted.</div>';
 
           treeHtml = `
             <div class="tree-root">
-              <div class="tree-root-node">
-                Alert #${a.alertNumber} &bull; ${escapeHtml(a.shift.externalId)} (${escapeHtml(a.shift.shiftBand)})
-              </div>
+              <div class="tree-root-node">Alert #${a.alertNumber} &bull; ${escapeHtml(a.shift.externalId)}</div>
               <div class="tree-branches">
                 <div class="tree-branch">
-                  <button type="button" class="branch-toggle" onclick="toggleBranchCollapse('${escapeAttr(contactedBranchKey)}')">
+                  <button type="button" class="branch-toggle" onclick="toggleBranchCollapse('${escapeAttr(contactedKey)}')">
                     <span>${contactedCollapsed ? '[+]' : '[-]'}</span>
-                    <span>Contacted Guards (${a.tree.contactedCount})</span>
-                    <span class="pill pill-green">${a.tree.acceptedCount} Accepted</span>
-                    <span class="pill pill-red">${a.tree.declinedCount} Declined</span>
-                    <span class="pill pill-amber">${a.tree.noAnswerCount} No Answer/VM</span>
+                    <span>Contacted (${a.tree.contactedCount})</span>
+                    <span class="pill pill-green">${a.tree.acceptedCount} Yes</span>
+                    <span class="pill pill-red">${a.tree.declinedCount} No</span>
+                    <span class="pill pill-amber">${a.tree.noAnswerCount} Didn't Pick</span>
                   </button>
                   <div class="tree-leaves ${contactedCollapsed ? 'hidden' : ''}">${contactedLeaves}</div>
                 </div>
-
                 <div class="tree-branch">
-                  <button type="button" class="branch-toggle" onclick="toggleBranchCollapse('${escapeAttr(uncontactedBranchKey)}')">
+                  <button type="button" class="branch-toggle" onclick="toggleBranchCollapse('${escapeAttr(uncontactedKey)}')">
                     <span>${uncontactedCollapsed ? '[+]' : '[-]'}</span>
                     <span>Not Yet Contacted (${a.tree.notYetContactedCount})</span>
                   </button>
@@ -1428,10 +1760,10 @@
           `;
         }
 
-        const aiButton = a.status === 'RESOLVED'
-          ? `<span class="pill pill-green">Covered by ${escapeHtml(a.shift.assignedGuard ? a.shift.assignedGuard.name : 'Guard')} (By ${escapeHtml(a.resolvedBy || '')})</span>`
+        const aiBtn = a.status === 'RESOLVED'
+          ? `<span class="pill pill-green">Covered by ${escapeHtml(a.shift.assignedGuard ? a.shift.assignedGuard.name : 'Guard')}</span>`
           : a.status === 'AI_CALLING'
-            ? `<button type="button" class="btn btn-danger" onclick="stopAiForAlert('${escapeAttr(a.id)}')">Stop AI Calling</button>`
+            ? `<button type="button" class="btn btn-danger" onclick="stopAiForAlert('${escapeAttr(a.id)}', false)">Stop AI Calling</button>`
             : `<button type="button" class="btn btn-green" onclick="startAiForAlert('${escapeAttr(a.id)}')">Start AI Calling</button>`;
 
         return `
@@ -1439,22 +1771,20 @@
             <button type="button" class="alert-header-btn" onclick="toggleAlertExpand('${escapeAttr(a.id)}')">
               <div>
                 <div class="alert-title">Alert #${a.alertNumber} — ${escapeHtml(a.shift.externalId)} (${escapeHtml(a.shift.shiftBand)} · Slot ${a.shift.slotIndex})</div>
-                <div class="alert-sub tabular">${escapeHtml(a.shift.timeWindow)} &bull; $${a.shift.payRateHourly.toFixed(2)}/hr &bull; ${escapeHtml(a.reason.replace('_', ' '))}</div>
+                <div class="alert-sub tabular">${escapeHtml(a.shift.timeWindow)} &bull; $${a.shift.payRateHourly.toFixed(2)}/hr</div>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:8px;">
                 ${statusPill}
                 <span class="pill pill-neutral">${isOpen ? 'Hide Tree' : 'Expand'}</span>
               </div>
             </button>
             <div class="alert-body ${isOpen ? '' : 'hidden'}">
               <div class="alert-actions">
-                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                  ${aiButton}
-                </div>
+                <div>${aiBtn}</div>
                 ${a.status !== 'RESOLVED' ? `
                   <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button type="button" class="btn btn-outline btn-sm" onclick="openManualCallModal('${escapeAttr(a.id)}', '')">Manual Call / Log Result</button>
-                    <button type="button" class="btn btn-brand btn-sm" onclick="openManualAssignModal('${escapeAttr(a.id)}')">Manual Assign Guard</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="openShiftOutreachModal('${escapeAttr(a.shift.id)}')">Structured Breakdown</button>
+                    <button type="button" class="btn btn-brand btn-sm" onclick="openManualAssignModal('${escapeAttr(a.id)}')">Manual Override</button>
                   </div>
                 ` : ''}
               </div>
@@ -1469,88 +1799,19 @@
       try {
         state.expandedAlertIds.add(alertId);
         const res = await apiFetch('/api/v1/alerts/' + encodeURIComponent(alertId) + '/start-ai', { method: 'POST', body: '{}' });
-        showToast('AI Calling started (' + res.mode.toUpperCase() + ' mode) for ' + res.shiftExternalId + ' — ' + res.queuedCount + ' guards queued. Watch outreach tree grow live.');
+        showToast('AI Calling started (' + res.mode.toUpperCase() + ') — ' + res.queuedCount + ' guards queued.');
         await refreshAlerts();
       } catch (err) {
         showToast(err.message);
       }
     }
 
-    async function stopAiForAlert(alertId) {
+    async function stopAiForAlert(alertId, fromOutreachModal) {
       try {
         await apiFetch('/api/v1/alerts/' + encodeURIComponent(alertId) + '/stop-ai', { method: 'POST', body: '{}' });
-        showToast('AI calling paused for alert.');
-        await refreshAlerts();
-      } catch (err) {
-        showToast(err.message);
-      }
-    }
-
-    async function confirmApprovalFromAlert(approvalId) {
-      try {
-        const res = await apiFetch('/api/v1/approvals/action', {
-          method: 'POST',
-          body: JSON.stringify({ action: 'APPROVE', approvalQueueId: approvalId })
-        });
-        showToast('Confirmed ' + res.assignedGuard + ' for ' + res.shiftExternalId + '. Teams & Outlook notifications (' + res.notifications.mode + ') sent.');
-        await refreshAlerts();
-      } catch (err) {
-        showToast(err.message);
-      }
-    }
-
-    function openManualCallModal(alertId, preselectGuardId) {
-      const guards = (state.alertsData && state.alertsData.availableGuards) || [];
-      const opts = guards.map(g =>
-        `<option value="${escapeAttr(g.id)}" ${g.id === preselectGuardId ? 'selected' : ''}>${escapeHtml(g.name + ' (' + g.externalId + ' · ' + g.phone + ')')}</option>`
-      ).join('');
-      document.getElementById('manualModalTitle').textContent = 'Manual Dispatcher Call';
-      document.getElementById('manualModalBody').innerHTML = `
-        <form style="display:flex;flex-direction:column;gap:12px;" onsubmit="submitManualCall(event, '${escapeAttr(alertId)}')">
-          <div class="field-group">
-            <label for="mcGuard" class="field-label">Guard Contacted</label>
-            <select id="mcGuard" class="field-select">${opts}</select>
-          </div>
-          <div class="field-group">
-            <label for="mcOutcome" class="field-label">Call Outcome</label>
-            <select id="mcOutcome" class="field-select">
-              <option value="TENTATIVE_ACCEPT">Accepted (Yes)</option>
-              <option value="DECLINE">Declined (No)</option>
-              <option value="NO_ANSWER">No Answer</option>
-              <option value="VOICEMAIL_LEFT">Voicemail</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label for="mcNotes" class="field-label">Notes</label>
-            <input id="mcNotes" type="text" class="field-input" placeholder="Optional dispatcher notes">
-          </div>
-          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;">
-            <input id="mcAutoConfirm" type="checkbox" checked>
-            If Accepted, immediately confirm shift &amp; trigger Teams + Outlook notification
-          </label>
-          <button type="submit" class="btn btn-brand">Log Manual Call</button>
-        </form>
-      `;
-      document.getElementById('manualModal').classList.remove('hidden');
-    }
-
-    async function submitManualCall(e, alertId) {
-      e.preventDefault();
-      try {
-        const res = await apiFetch('/api/v1/alerts/' + encodeURIComponent(alertId) + '/manual-call', {
-          method: 'POST',
-          body: JSON.stringify({
-            personId: document.getElementById('mcGuard').value,
-            outcome: document.getElementById('mcOutcome').value,
-            notes: document.getElementById('mcNotes').value.trim(),
-            autoConfirm: document.getElementById('mcAutoConfirm').checked
-          })
-        });
-        closeModal('manualModal');
-        showToast(res.status === 'CONFIRMED'
-          ? 'Manual call accepted & confirmed. Teams + Outlook notifications dispatched.'
-          : 'Manual call logged to outreach tree.');
-        await refreshAlerts();
+        showToast('AI calling stopped.');
+        if (fromOutreachModal) await refreshOutreachModal(true);
+        else await refreshAlerts();
       } catch (err) {
         showToast(err.message);
       }
@@ -1570,9 +1831,9 @@
           </div>
           <div class="field-group">
             <label for="maNotes" class="field-label">Override Note</label>
-            <input id="maNotes" type="text" class="field-input" placeholder="e.g., Manual override by dispatcher">
+            <input id="maNotes" type="text" class="field-input" placeholder="e.g., Confirmed directly by dispatcher">
           </div>
-          <button type="submit" class="btn btn-brand">Assign Guard &amp; Send Confirmation</button>
+          <button type="submit" class="btn btn-brand">Assign Guard &amp; Send Email</button>
         </form>
       `;
       document.getElementById('manualModal').classList.remove('hidden');
@@ -1589,26 +1850,12 @@
           })
         });
         closeModal('manualModal');
-        showToast('Assigned ' + res.assignedGuard + ' to ' + res.shiftExternalId + '. Teams & Outlook confirmation (' + res.notifications.mode + ') dispatched.');
-        await refreshAlerts();
+        showToast('Assigned ' + res.assignedGuard + ' to ' + res.shiftExternalId + '. Confirmation email & Teams card (' + res.notifications.mode + ') sent.');
+        if (window.location.pathname === '/scheduling') await refreshOpenShifts(true);
+        else await refreshAlerts(true);
       } catch (err) {
         showToast(err.message);
       }
-    }
-
-    function openTranscriptModal(guardName, callLogId, alertId) {
-      let transcript = 'Transcript not available.';
-      if (alertId && state.alertsData) {
-        const a = state.alertsData.alerts.find(x => x.id === alertId);
-        const c = a && a.tree.contacted.find(x => x.callLogId === callLogId);
-        if (c && c.transcript) transcript = c.transcript;
-      } else {
-        const ap = state.approvals.find(x => x.callLogId === callLogId);
-        if (ap && ap.callLog && ap.callLog.transcript) transcript = ap.callLog.transcript;
-      }
-      document.getElementById('detailModalTitle').textContent = 'Call Transcript — ' + guardName;
-      document.getElementById('detailModalPre').textContent = transcript;
-      document.getElementById('detailModal').classList.remove('hidden');
     }
 
     /* APPROVAL QUEUE (/queue) */
@@ -1627,8 +1874,7 @@
         ]);
         state.approvals = approvals;
         state.notifications = notifications;
-        const pendingCount = approvals.filter(a => a.status === 'PENDING').length;
-        updateHeaderBadges(undefined, pendingCount);
+        updateHeaderBadges(undefined, approvals.filter(a => a.status === 'PENDING').length);
         renderQueueView();
       } catch (err) {
         if (!silent) showToast(err.message);
@@ -1672,7 +1918,7 @@
                   <span class="pill ${a.status === 'APPROVED' ? 'pill-green' : 'pill-neutral'}" style="justify-content:center;">${escapeHtml(a.status)}</span>
                   <span style="font-size:12px;color:var(--text-muted);text-align:center;">By ${escapeHtml(a.dispatcherName || '')}</span>
                 `}
-                <button type="button" class="btn btn-outline btn-sm" onclick="openTranscriptModal('${escapeAttr(a.person.name)}', '${escapeAttr(a.callLogId)}', '')">View Transcript</button>
+                ${a.callLog.transcript ? `<button type="button" class="btn btn-outline btn-sm" onclick="showTextModal('Transcript — ${escapeAttr(a.person.name)}', ${JSON.stringify(a.callLog.transcript)})">View Transcript</button>` : ''}
               </div>
             </article>
           `;
@@ -1701,9 +1947,7 @@
     function inspectNotification(idx) {
       const n = state.notifications[idx];
       if (!n) return;
-      document.getElementById('detailModalTitle').textContent = n.channel + ' Payload (' + n.mode + ')';
-      document.getElementById('detailModalPre').textContent = JSON.stringify(n.payload, null, 2);
-      document.getElementById('detailModal').classList.remove('hidden');
+      showTextModal(n.channel + ' Payload (' + n.mode + ')', JSON.stringify(n.payload, null, 2));
     }
 
     async function submitQueueAction(approvalQueueId, action) {
@@ -1714,7 +1958,7 @@
         });
         showToast(action === 'APPROVE'
           ? 'Approved & confirmed. Teams Adaptive Card and Outlook Calendar/Email (' + res.notifications.mode + ') logged.'
-          : 'Declined and returned shift to open alerts.');
+          : 'Declined and returned shift to Open Shifts.');
         await refreshQueue();
       } catch (err) {
         showToast(err.message);
@@ -1725,17 +1969,25 @@
       try {
         await apiFetch('/api/v1/admin/reset-mvp-demo', { method: 'POST', body: '{}' });
         state.expandedAlertIds.clear();
-        showToast('MVP sandbox reset to 1 site, 30 guards, and 4 open alerts.');
+        closeOutreachModal();
+        showToast('MVP sandbox reset to Site AAA, 30 guards, and 4 open shifts.');
         renderRoute(window.location.pathname);
       } catch (err) {
         showToast(err.message);
       }
     }
 
+    function showTextModal(title, text) {
+      document.getElementById('detailModalTitle').textContent = title;
+      document.getElementById('detailModalPre').textContent = text;
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-    function handleBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+    function handleBackdrop(e, id) { if (e.target.id === id) { if (id === 'outreachModal') closeOutreachModal(); else closeModal(id); } }
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        closeOutreachModal();
         closeModal('slotModal');
         closeModal('manualModal');
         closeModal('detailModal');
