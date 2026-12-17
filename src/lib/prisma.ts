@@ -28,7 +28,7 @@ export async function checkDatabaseConnection(): Promise<boolean> {
     return true;
   } catch (err) {
     isConnected = false;
-    logger.warn("Database connection could not be established. Running with local in-memory store.");
+    logger.warn({ err }, "Database connection could not be established.");
     return false;
   }
 }
@@ -77,16 +77,38 @@ export type DbCallOutcome =
 export function toDbCallOutcome(outcome?: string | null): DbCallOutcome | null {
   if (!outcome) return null;
   const upper = outcome.toUpperCase().replace(/\s+/g, "_");
-  if (upper === "TENTATIVE_ACCEPT") return "TENTATIVE_ACCEPT";
-  if (upper === "DECLINE" || upper === "DECLINED") return "DECLINE";
+  if (upper === "TENTATIVE_ACCEPT" || upper === "ACCEPTED" || upper === "YES") return "TENTATIVE_ACCEPT";
+  if (upper === "DECLINE" || upper === "DECLINED" || upper === "NO") return "DECLINE";
   if (upper === "CALLBACK_REQUESTED") return "CALLBACK_REQUESTED";
-  if (upper === "VOICEMAIL_LEFT") return "VOICEMAIL_LEFT";
+  if (upper === "VOICEMAIL_LEFT" || upper === "VOICEMAIL") return "VOICEMAIL_LEFT";
   if (upper === "NO_ANSWER") return "NO_ANSWER";
   if (upper === "DNC_REQUEST") return "DNC_REQUEST";
   if (upper === "HOSTILE_ABUSIVE") return "HOSTILE_ABUSIVE";
   if (upper === "ERROR") return "ERROR";
   if (upper === "INCONCLUSIVE") return "INCONCLUSIVE";
   return null;
+}
+
+export function formatOutcomeLabel(outcome?: string | null, status?: string): string {
+  switch (outcome) {
+    case "TENTATIVE_ACCEPT":
+      return "Accepted";
+    case "DECLINE":
+      return "Declined";
+    case "NO_ANSWER":
+      return "No Answer";
+    case "VOICEMAIL_LEFT":
+      return "Voicemail";
+    case "CALLBACK_REQUESTED":
+      return "Callback Requested";
+    case "DNC_REQUEST":
+      return "DNC Opt-Out";
+    default:
+      if (status === "IN_PROGRESS" || status === "RINGING" || status === "INITIATED") return "Calling";
+      if (status === "SCHEDULED") return "Queued";
+      if (status === "FAILED") return "Cancelled";
+      return outcome || status || "Pending";
+  }
 }
 
 export type DbApprovalStatus =
@@ -108,4 +130,8 @@ export function toDbApprovalStatus(status: string): DbApprovalStatus {
     return status;
   }
   return "PENDING";
+}
+
+export function isShiftInPast(shift: { endTime: Date; startTime: Date }): boolean {
+  return shift.endTime.getTime() < Date.now();
 }
