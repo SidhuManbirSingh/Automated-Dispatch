@@ -1,13 +1,12 @@
 import fastify, { FastifyInstance } from "fastify";
 import cors from "@fastify/cors";
+import helmet from "@fastify/helmet";
+import rateLimit from "@fastify/rate-limit";
 import { logger } from "./lib/logger";
 import { healthRoutes } from "./routes/health.routes";
-import { uiRoutes } from "./routes/ui.routes";
-import { dashboardRoutes } from "./routes/dashboard.routes";
-import { dispatchRoutes } from "./routes/dispatch.routes";
-import { approvalRoutes } from "./routes/approval.routes";
-import { simulatorRoutes } from "./routes/simulator.routes";
-import { webhookRoutes } from "./routes/webhook.routes";
+import { consoleUiRoutes } from "./console/ui.routes";
+import { consoleApiRoutes } from "./console/console.routes";
+import { callingWebhookRoutes } from "./calling/webhook.routes";
 
 export function buildApp(): FastifyInstance {
   const app = fastify({
@@ -15,18 +14,29 @@ export function buildApp(): FastifyInstance {
     trustProxy: true,
   });
 
+  app.register(helmet, {
+    contentSecurityPolicy: false,
+  });
+
+  app.register(rateLimit, {
+    max: 300,
+    timeWindow: "1 minute",
+  });
+
   app.register(cors, {
     origin: "*",
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   });
 
+  // Health Probes
   app.register(healthRoutes);
-  app.register(uiRoutes);
-  app.register(dashboardRoutes);
-  app.register(dispatchRoutes);
-  app.register(approvalRoutes);
-  app.register(simulatorRoutes);
-  app.register(webhookRoutes);
+
+  // Part 1: Dispatcher Web Console (UI + Authenticated RBAC REST API)
+  app.register(consoleUiRoutes);
+  app.register(consoleApiRoutes);
+
+  // Part 2: Outbound AI Calling Workflow (Signed Webhook Ingestion)
+  app.register(callingWebhookRoutes);
 
   app.setErrorHandler((error, _request, reply) => {
     logger.error({ err: error }, "Unhandled HTTP error");

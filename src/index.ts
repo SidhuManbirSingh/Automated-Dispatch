@@ -10,13 +10,10 @@ async function main() {
   const dbConnected = await checkDatabaseConnection();
   if (dbConnected) {
     logger.info("MySQL Database connected successfully via Prisma ORM");
-    try {
-      await ensureDatabaseSchemaAndSeed();
-    } catch (err) {
-      logger.error({ err }, "Failed during MySQL schema verification/seeding; continuing with in-memory store fallback");
-    }
+    await ensureDatabaseSchemaAndSeed();
   } else {
-    logger.info("Running in resilient standalone mode (In-Memory simulation store active)");
+    logger.fatal("MySQL Database connection failed. Ensure MySQL 8 is running and DATABASE_URL is valid.");
+    process.exit(1);
   }
 
   try {
@@ -24,9 +21,14 @@ async function main() {
       port: config.PORT,
       host: config.HOST,
     });
-    logger.info(`Guardteck Security Dispatch Agent live at: ${address}`);
-    logger.info(`Guardteck Dispatch Console: ${address}/`);
-    logger.info(`Health check endpoint: ${address}/health/readiness`);
+    logger.info(
+      {
+        callingMode: config.CALLING_MODE,
+        notifyMode: config.NOTIFY_MODE,
+        authMode: config.AUTH_MODE,
+      },
+      `GUARDTECK DISPATCH CONSOLE live at: ${address}`
+    );
   } catch (err) {
     logger.fatal({ err }, "Fatal error starting server");
     process.exit(1);
