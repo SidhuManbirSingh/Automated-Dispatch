@@ -28,6 +28,24 @@ enum ShiftStatus {
   CANCELLED
 }
 
+enum ShiftBand {
+  MORNING
+  EVENING
+  NIGHT
+}
+
+enum AlertStatus {
+  OPEN
+  AI_CALLING
+  AWAITING_CONFIRMATION
+  RESOLVED
+}
+
+enum UserRole {
+  ADMIN
+  DISPATCHER
+}
+
 enum CallDirection {
   OUTBOUND
   INBOUND
@@ -102,6 +120,7 @@ model Person {
   callLogs              CallLog[]
   approvals             ApprovalQueue[]
   assignments           ShiftAssignment[]
+  assignedShifts        Shift[]               @relation("AssignedShiftOfficer")
   eligibilities         PersonEligibility[]
   siteTrainings         PersonSiteTraining[]
 
@@ -111,15 +130,16 @@ model Person {
 
 model Site {
   id                    String               @id @default(uuid())
-  code                  String               @unique // e.g., "AAA", "BBB", "CCC", "DDD", "EEE", "FFF"
+  code                  String               @unique
   name                  String
   region                String
-  colorBg               String               // Color-coded background hex
-  colorText             String               // Color-coded text hex
-  colorBorder           String               // Color-coded border hex
+  colorBg               String
+  colorText             String
+  colorBorder           String
   createdAt             DateTime             @default(now())
 
   shifts                Shift[]
+  alerts                SiteAlert[]
   trainedOfficers       PersonSiteTraining[]
 }
 
@@ -139,9 +159,12 @@ model PersonSiteTraining {
 
 model Shift {
   id                    String        @id @default(uuid())
-  externalId            String        @unique // e.g., "AAA-10001"
-  siteCode              String        // e.g., "AAA"
-  timeWindow            String?       // e.g., "0700-1500"
+  externalId            String        @unique
+  siteCode              String
+  shiftBand             ShiftBand     @default(MORNING)
+  slotIndex             Int           @default(1)
+  assignedPersonId      String?
+  timeWindow            String?
   shiftDate             DateTime
   startTime             DateTime
   endTime               DateTime
@@ -160,12 +183,34 @@ model Shift {
   updatedAt             DateTime      @updatedAt
 
   site                  Site          @relation(fields: [siteCode], references: [code], onDelete: Restrict)
+  assignedPerson        Person?       @relation("AssignedShiftOfficer", fields: [assignedPersonId], references: [id], onDelete: SetNull)
+  alert                 SiteAlert?
   callLogs              CallLog[]
   approvals             ApprovalQueue[]
   assignments           ShiftAssignment[]
 
   @@index([status, shiftDate])
   @@index([priority, status])
+  @@index([siteCode, status])
+  @@index([siteCode, shiftDate, shiftBand])
+}
+
+model SiteAlert {
+  id                    String      @id @default(uuid())
+  alertNumber           Int
+  shiftId               String      @unique
+  siteCode              String
+  reason                String      @default("UNCOVERED_SLOT")
+  status                AlertStatus @default(OPEN)
+  aiWorkflowStartedAt   DateTime?
+  resolvedBy            String?
+  resolvedAt            DateTime?
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+
+  shift                 Shift       @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+  site                  Site        @relation(fields: [siteCode], references: [code], onDelete: Restrict)
+
   @@index([siteCode, status])
 }
 
@@ -175,6 +220,7 @@ model CallLog {
   personId              String
   retellCallId          String        @unique
   twilioCallSid         String?       @unique
+  source                String        @default("AI")
   direction             CallDirection @default(OUTBOUND)
   status                CallStatus    @default(INITIATED)
   outcome               CallOutcome?
@@ -248,7 +294,7 @@ model ActiveLineLease {
   callId                String        @unique
   shiftId               String
   personId              String
-  channelIndex          Int           // 1 through 5
+  channelIndex          Int
   acquiredAt            DateTime      @default(now())
   expiresAt             DateTime
   releasedAt            DateTime?
@@ -258,8 +304,8 @@ model ActiveLineLease {
 
 model EligibilityCode {
   id                    String              @id @default(uuid())
-  code                  String              @unique // e.g., "ST", "OFA1", "OFA2"
-  label                 String              // e.g., "Steel Toe Footwear", "Occupational First Aid Level 1"
+  code                  String              @unique
+  label                 String
   createdAt             DateTime            @default(now())
 
   personEligibilities   PersonEligibility[]
@@ -277,4 +323,30 @@ model PersonEligibility {
 
   @@unique([personId, eligibilityCodeId])
   @@index([personId])
+}
+
+model NotificationLog {
+  id                    String        @id @default(uuid())
+  shiftId               String
+  personId              String
+  channel               String
+  mode                  String        @default("MOCK")
+  recipient             String
+  subject               String
+  payload               Json
+  status                String        @default("SENT_MOCK")
+  createdAt             DateTime      @default(now())
+
+  @@index([shiftId, createdAt])
+}
+
+model DispatcherAccess {
+  id                    String        @id @default(uuid())
+  email                 String        @unique
+  displayName           String
+  role                  UserRole      @default(DISPATCHER)
+  allowedSites          Json
+  allowAllSites         Boolean       @default(true)
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
 }
