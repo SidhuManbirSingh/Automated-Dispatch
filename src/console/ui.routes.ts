@@ -12,6 +12,7 @@ export const consoleUiRoutes: FastifyPluginAsync = async (app: FastifyInstance) 
   app.get("/", sendApp);
   app.get("/login", sendApp);
   app.get("/site", sendApp);
+  app.get("/scheduling", sendApp);
   app.get("/schedule", sendApp);
   app.get("/alerts", sendApp);
   app.get("/queue", sendApp);

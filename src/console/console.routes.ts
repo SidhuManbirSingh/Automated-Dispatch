@@ -679,6 +679,246 @@ export const consoleApiRoutes: FastifyPluginAsync = async (app: FastifyInstance)
   });
 
   // ---------------------------------------------------------------------------
+  // 4B. OPEN SHIFTS TABLE & STRUCTURED PER-SHIFT OUTREACH BREAKDOWN
+  // ---------------------------------------------------------------------------
+
+  app.get("/api/v1/open-shifts", async (req, reply) => {
+    const user = requireAuth(req, reply);
+    if (!user) return;
+
+    const query = req.query as { site?: string; band?: string; status?: string };
+    const siteFilter = query.site && query.site !== "ALL" ? query.site.toUpperCase() : undefined;
+    const bandFilter = query.band && query.band !== "ALL" ? query.band.toUpperCase() : undefined;
+    const statusFilter = query.status && query.status !== "ALL" ? query.status.toUpperCase() : undefined;
+
+    if (siteFilter && !canAccessSite(user, siteFilter)) {
+      return reply.status(403).send({ error: `Access denied for site ${siteFilter}.` });
+    }
+
+    const openShifts = await prisma.shift.findMany({
+      where: {
+        status: statusFilter
+          ? (statusFilter as "OPEN" | "DISPATCH_IN_PROGRESS" | "PENDING_DISPATCHER_APPROVAL")
+          : { in: ["OPEN", "DISPATCH_IN_PROGRESS", "PENDING_DISPATCHER_APPROVAL"] },
+        ...(siteFilter ? { siteCode: siteFilter } : {}),
+        ...(bandFilter ? { shiftBand: bandFilter as "MORNING" | "EVENING" | "NIGHT" } : {}),
+      },
+      include: {
+        site: true,
+        alert: true,
+        callLogs: {
+          select: { id: true, status: true, outcome: true },
+        },
+      },
+      orderBy: [{ shiftDate: "asc" }, { shiftBand: "asc" }, { slotIndex: "asc" }],
+    });
+
+    const filtered = openShifts
+      .filter((s) => canAccessSite(user, s.siteCode))
+      .map((s) => {
+        const called = s.callLogs.filter((c) => c.status !== "SCHEDULED");
+        const yesCount = called.filter((c) => c.outcome === "TENTATIVE_ACCEPT").length;
+        const noCount = called.filter((c) => c.outcome === "DECLINE").length;
+        const didntPickCount = called.filter((c) => c.outcome === "NO_ANSWER" || c.outcome === "VOICEMAIL_LEFT").length;
+        const callingNowCount = called.filter((c) => c.status === "IN_PROGRESS" || c.status === "RINGING" || c.status === "INITIATED").length;
+        const queuedCount = s.callLogs.filter((c) => c.status === "SCHEDULED").length;
+
+        return {
+          id: s.id,
+          externalId: s.externalId,
+          siteCode: s.siteCode,
+          siteName: s.site.name,
+          siteColorBg: s.site.colorBg,
+          siteColorText: s.site.colorText,
+          siteColorBorder: s.site.colorBorder,
+          shiftBand: s.shiftBand,
+          slotIndex: s.slotIndex,
+          dateLabel: formatLocalDate(s.shiftDate),
+          timeWindow: s.timeWindow,
+          durationHours: s.durationHours,
+          equipmentType: s.equipmentType,
+          payRateHourly: Number(s.payRateHourly),
+          status: s.status,
+          isPast: isShiftInPast(s),
+          alertId: s.alert?.id ?? null,
+          alertNumber: s.alert?.alertNumber ?? null,
+          aiStarted: Boolean(s.alert?.aiWorkflowStartedAt || s.callLogs.length > 0),
+          counts: {
+            totalCalled: called.length,
+            yesCount,
+            noCount,
+            didntPickCount,
+            callingNowCount,
+            queuedCount,
+          },
+        };
+      });
+
+    return reply.status(200).send(filtered);
+  });
+
+  app.get("/api/v1/shifts/:shiftId/outreach", async (req, reply) => {
+    const user = requireAuth(req, reply);
+    if (!user) return;
+
+    const { shiftId } = req.params as { shiftId: string };
+    const shift = await prisma.shift.findFirst({
+      where: { OR: [{ id: shiftId }, { externalId: shiftId }] },
+      include: {
+        site: true,
+        alert: true,
+        assignedPerson: true,
+        callLogs: {
+          include: {
+            person: { include: { eligibilities: { include: { eligibility: true } } } },
+            approval: true,
+          },
+          orderBy: { createdAt: "asc" },
+        },
+      },
+    });
+
+    if (!shift) return reply.status(404).send({ error: "Shift not found." });
+    if (!canAccessSite(user, shift.siteCode)) return reply.status(403).send({ error: "Site access denied." });
+
+    const trainedLinks = await prisma.personSiteTraining.findMany({
+      where: {
+        siteId: shift.site.id,
+        person: { status: "ACTIVE", dncFlag: false },
+      },
+      include: {
+        person: { include: { eligibilities: { include: { eligibility: true } } } },
+      },
+      orderBy: { person: { externalId: "asc" } },
+    });
+
+    const formatLogItem = (c: (typeof shift.callLogs)[number]) => ({
+      callLogId: c.id,
+      source: c.source,
+      guardId: c.person.id,
+      guardExternalId: c.person.externalId,
+      guardName: `${c.person.firstName} ${c.person.lastName}`,
+      phone: c.person.phone,
+      email: c.person.email,
+      eligibilityCodes: c.person.eligibilities.map((e) => e.eligibility.code),
+      status: c.status,
+      outcomeCode: c.outcome,
+      outcomeLabel: formatOutcomeLabel(c.outcome, c.status),
+      durationSeconds: c.durationSeconds,
+      summary: c.summary,
+      transcript: c.transcript,
+      timestamp: formatLocalTs(c.endedAt || c.startedAt || c.createdAt),
+      approvalId: c.approval?.status === "PENDING" ? c.approval.id : null,
+      approvalStatus: c.approval?.status ?? null,
+    });
+
+    const calledLogs = shift.callLogs.filter((c) => c.status !== "SCHEDULED");
+    const yesSection = calledLogs.filter((c) => c.outcome === "TENTATIVE_ACCEPT").map(formatLogItem);
+    const noSection = calledLogs.filter((c) => c.outcome === "DECLINE").map(formatLogItem);
+    const didntPickSection = calledLogs
+      .filter((c) => c.outcome === "NO_ANSWER" || c.outcome === "VOICEMAIL_LEFT" || c.status === "NO_ANSWER" || c.status === "VOICEMAIL")
+      .map(formatLogItem);
+    const callingNowSection = calledLogs
+      .filter((c) => c.status === "IN_PROGRESS" || c.status === "RINGING" || c.status === "INITIATED")
+      .map(formatLogItem);
+
+    const calledPersonIds = new Set(calledLogs.map((c) => c.personId));
+    const scheduledIds = new Set(shift.callLogs.filter((c) => c.status === "SCHEDULED").map((c) => c.personId));
+
+    const notYetCalledSection = trainedLinks
+      .filter((t) => !calledPersonIds.has(t.person.id))
+      .map((t) => ({
+        guardId: t.person.id,
+        guardExternalId: t.person.externalId,
+        guardName: `${t.person.firstName} ${t.person.lastName}`,
+        phone: t.person.phone,
+        eligibilityCodes: t.person.eligibilities.map((e) => e.eligibility.code),
+        queuedState: scheduledIds.has(t.person.id) ? "Queued" : "Ready",
+      }));
+
+    return reply.status(200).send({
+      shift: {
+        id: shift.id,
+        externalId: shift.externalId,
+        siteCode: shift.siteCode,
+        siteName: shift.site.name,
+        shiftBand: shift.shiftBand,
+        slotIndex: shift.slotIndex,
+        timeWindow: shift.timeWindow,
+        durationHours: shift.durationHours,
+        payRateHourly: Number(shift.payRateHourly),
+        status: shift.status,
+        isPast: isShiftInPast(shift),
+        alertId: shift.alert?.id ?? null,
+        alertNumber: shift.alert?.alertNumber ?? null,
+        aiStarted: Boolean(shift.alert?.aiWorkflowStartedAt || shift.callLogs.length > 0),
+        assignedGuard: shift.assignedPerson
+          ? {
+              id: shift.assignedPerson.id,
+              externalId: shift.assignedPerson.externalId,
+              name: `${shift.assignedPerson.firstName} ${shift.assignedPerson.lastName}`,
+              phone: shift.assignedPerson.phone,
+            }
+          : null,
+      },
+      counts: {
+        totalCalled: calledLogs.length,
+        yes: yesSection.length,
+        no: noSection.length,
+        didntPick: didntPickSection.length,
+        callingNow: callingNowSection.length,
+        notYetCalled: notYetCalledSection.length,
+      },
+      yesSection,
+      noSection,
+      didntPickSection,
+      callingNowSection,
+      notYetCalledSection,
+    });
+  });
+
+  app.post("/api/v1/shifts/:shiftId/start-ai", async (req, reply) => {
+    const user = requireAuth(req, reply);
+    if (!user) return;
+
+    const { shiftId } = req.params as { shiftId: string };
+    const shift = await prisma.shift.findFirst({
+      where: { OR: [{ id: shiftId }, { externalId: shiftId }] },
+      include: { alert: true },
+    });
+    if (!shift) return reply.status(404).send({ error: "Shift not found." });
+    if (!canAccessSite(user, shift.siteCode)) return reply.status(403).send({ error: "Site access denied." });
+
+    const perm = assertCanModifyShift(user, shift);
+    if (!perm.allowed) {
+      return reply.status(403).send({ error: perm.reason, code: "PAST_SHIFT_ADMIN_ONLY" });
+    }
+
+    let alertId = shift.alert?.id;
+    if (!alertId) {
+      const maxRow = await prisma.siteAlert.aggregate({ _max: { alertNumber: true } });
+      const createdAlert = await prisma.siteAlert.create({
+        data: {
+          alertNumber: (maxRow._max.alertNumber ?? 0) + 1,
+          shiftId: shift.id,
+          siteCode: shift.siteCode,
+          reason: "UNCOVERED_SLOT",
+          status: "OPEN",
+        },
+      });
+      alertId = createdAlert.id;
+    }
+
+    try {
+      const result = await startAiOutreachForAlert(alertId);
+      return reply.status(200).send(result);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Failed to start AI outreach";
+      return reply.status(400).send({ error: msg });
+    }
+  });
+
+  // ---------------------------------------------------------------------------
   // 5. ALERTS VIEW & COLLAPSIBLE OUTREACH TREE (/alerts)
   // ---------------------------------------------------------------------------
 
