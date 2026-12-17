@@ -1,26 +1,17 @@
 @echo off
 echo ================================================================================
-echo   Guardteck Dispatch Console - Automated Launcher
+echo   GUARDTECK DISPATCH CONSOLE - Docker Compose Launcher
 echo ================================================================================
 echo.
 
-where node >nul 2>nul
+where docker >nul 2>nul
 if %ERRORLEVEL% equ 0 (
-    echo [OK] Node.js detected! Starting TypeScript/Fastify development server...
-    if not exist "node_modules" (
-        echo [INFO] Installing node modules...
-        call npm install
-    )
-    npm run dev
+    echo [OK] Docker detected. Starting MySQL 8, Fastify Console App, and n8n...
+    docker compose up -d --build
+    echo.
+    echo Console URL: http://localhost:3000
+    echo n8n URL:     http://localhost:5678
 ) else (
-    echo [NOTICE] Node.js is not in PATH. Falling back to Python 3.12 / FastAPI runtime...
-    where python >nul 2>nul
-    if %ERRORLEVEL% equ 0 (
-        echo [OK] Python detected! Launching server.py...
-        python server.py
-    ) else (
-        echo [ERROR] Neither Node.js nor Python was found.
-        echo Please install Node.js via: winget install OpenJS.NodeJS.LTS
-        pause
-    )
+    echo [ERROR] Docker was not found on PATH. Install Docker Desktop first.
+    pause
 )

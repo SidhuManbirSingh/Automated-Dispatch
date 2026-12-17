@@ -30,6 +30,12 @@ services:
       PORT: 3000
       HOST: 0.0.0.0
       TZ: America/Vancouver
+      CALLING_MODE: mock
+      NOTIFY_MODE: mock
+      AUTH_MODE: mock
+      MVP_ALLOW_ALL_SITES: "true"
+      TEST_DISPATCH_PHONE: "+17789561186"
+      MOCK_CALL_STEP_MS: "1800"
       DATABASE_URL: mysql://dispatch_user:dispatch_secure_pass@mysql:3306/automated_dispatch
     ports:
       - "3000:3000"

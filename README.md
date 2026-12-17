@@ -1,47 +1,32 @@
-# Guardteck Dispatch Console | Guardteck Security Automated Scheduling & Human-in-the-Loop Agent
+# GUARDTECK DISPATCH CONSOLE
 
-Autonomous outbound conversational agent (**Guardteck Dispatch Bot**) checking open shift availability across a 5-line Toll-Free PSTN pool for **Guardteck Security** (BC, Canada) with strictly enforced human dispatcher confirmation.
-
----
-
-## Architecture Overview
-
-1. **Telephony & Conversational AI**:
-   - Retell AI Voice Engine (**Guardteck Dispatch Bot**)
-   - Twilio Elastic SIP Trunking via NA-West (`us-west-2` Oregon / Umatilla edge optimized for BC, Canada)
-   - 5-Line Toll-Free PSTN Pool (`+18885550101` through `+18885550105`)
-   - Answering Machine Detection (AMD) audio drops
-   - Leaky-bucket carrier pacing (1 CPS / 1,200ms delay)
-
-2. **Human-in-the-Loop (HITL) Dispatch Review**:
-   - Zero-commit AI conversational boundary
-   - Interactive Microsoft Teams Adaptive Card v1.5 with one-click Approve / Decline
-   - Microsoft Graph API (automatic Outlook calendar `.ics` generation & confirmation emails from `@guardteck.com`)
-
-3. **Data Layer**:
-   - MySQL 8.0+ via Prisma ORM
-   - Resilient in-memory simulation store fallback for offline development
-
-4. **UI Console**:
-   - "Software" Design System: Host Grotesk & Instrument Sans typography (1.2X scale), electric-blue action accents, white panels, and dark telephony passages. Zero emojis.
+Automated Shift-Coverage Dispatch Console & Outbound AI Calling Workflow for **Guardteck Security** (BC, Canada).
 
 ---
 
-## Quick Start
+## Architecture (Clean Two-Part Separation)
 
-### 1. Launch with Python (Zero Setup)
-```powershell
-py .\server.py
-```
-Open **`http://localhost:3000`** in your browser.
+1. **Dispatcher Web Console (`src/console/` & `src/views/console.html`)**:
+   - Microsoft SSO token authentication + `admin`/`admin` (Admin) and `dispatcher`/`dispatcher` (Dispatcher) test credentials.
+   - Role-based site access check (`/site`) and past-shift backdate authorization (`ADMIN` only).
+   - **Weekly Site Schedule (`/schedule`)**: 7-day × 24-hour grid split into **Morning** (`0700-1500`), **Evening** (`1500-2300`), and **Night** (`2300-0700`) bands with uncovered slots highlighted in red.
+   - **Alerts View (`/alerts`)**: Clickable alerts for uncovered shifts with a green **Start AI Calling** button, a live growing **collapsible outreach tree** (Contacted vs. Not Yet Contacted guards), and anytime **Manual Call / Manual Override**.
+   - **Approval Queue (`/queue`)**: Human-in-the-loop review queue + dry-run **Teams & Outlook** confirmation notification audit log.
 
-### 2. Launch with Node.js & Fastify
+2. **Outbound AI Calling Workflow (`src/calling/`)**:
+   - Provider-abstracted **Dry-Run / Mock Mode** (`CALLING_MODE=mock`, `NOTIFY_MODE=mock`) so the entire flow runs free with zero external API charges.
+   - 5-line MySQL `ActiveLineLease` semaphore, 1,200ms CPS carrier pacer, mid-burst slot cancellation, HMAC-SHA256 webhook verification, and DB-backed idempotency.
+   - Configured for **1 MVP Site (`AAA`)** and **30 trained guards** (including test handset `+17789561186`).
+
+---
+
+## Quick Start (Docker Compose)
+
 ```powershell
-npm install
-npm run dev
+docker compose up -d --build
 ```
 
-### 3. Launch with Docker Compose
-```powershell
-docker compose up -d
-```
+Open **`http://localhost:3000`** in your browser:
+- **Admin test login:** `admin` / `admin` (full site access + historical backdate override)
+- **Dispatcher test login:** `dispatcher` / `dispatcher` (active/future shifts only; past shifts locked)
+- **n8n orchestrator:** `http://localhost:5678`
