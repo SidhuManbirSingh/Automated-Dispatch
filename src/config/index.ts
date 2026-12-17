@@ -9,11 +9,20 @@ export const ConfigSchema = z.object({
   HOST: z.string().default("0.0.0.0"),
   LOG_LEVEL: z.string().default("info"),
 
+  // MVP Mode Switches (default to mock/dry-run so zero live API credits are consumed)
+  CALLING_MODE: z.enum(["mock", "live"]).default("mock"),
+  NOTIFY_MODE: z.enum(["mock", "live"]).default("mock"),
+  AUTH_MODE: z.enum(["mock", "entra"]).default("mock"),
+  AUTH_JWT_SECRET: z.string().default("guardteck-mvp-dev-jwt-secret-change-in-prod"),
+  MVP_ALLOW_ALL_SITES: z.coerce.boolean().default(true),
+  TEST_DISPATCH_PHONE: z.string().default("+17789561186"),
+  MOCK_CALL_STEP_MS: z.coerce.number().default(1800),
+
   DATABASE_URL: z.string().default("mysql://dispatch_user:dispatch_secure_pass@localhost:3306/automated_dispatch"),
 
   RETELL_API_KEY: z.string().default("YOUR_RETELL_API_KEY_HERE"),
   RETELL_AGENT_ID: z.string().default("YOUR_RETELL_AGENT_ID_HERE"),
-  RETELL_WEBHOOK_SECRET: z.string().default("YOUR_RETELL_WEBHOOK_SECRET_HERE"),
+  RETELL_WEBHOOK_SECRET: z.string().default("guardteck-dev-webhook-secret"),
 
   TWILIO_ACCOUNT_SID: z.string().default("YOUR_TWILIO_ACCOUNT_SID_HERE"),
   TWILIO_AUTH_TOKEN: z.string().default("YOUR_TWILIO_AUTH_TOKEN_HERE"),
