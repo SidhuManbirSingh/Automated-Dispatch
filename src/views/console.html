@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GUARDTECK DISPATCH CONSOLE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-ground: #ffffff;
+      --bg-surface: #f7f6f6;
+      --bg-inverse: #141314;
+      --text-primary: #201f20;
+      --text-secondary: #494949;
+      --text-muted: #606060;
+      --text-inverse: #fcfcfd;
+      --brand-blue: #006ba1;
+      --brand-blue-hover: #005682;
+      --action-orange: #f37820;
+      --action-orange-hover: #df6914;
+      --action-green: #15803d;
+      --action-green-hover: #166534;
+      --border-hairline: #e0e0df;
+      --status-red-bg: #fef2f2;
+      --status-red-text: #991b1b;
+      --status-red-border: #fca5a5;
+      --status-green-bg: #ecfdf5;
+      --status-green-text: #065f46;
+      --status-green-border: #a7f3d0;
+      --status-blue-bg: #e0f2fe;
+      --status-blue-text: #0369a1;
+      --status-blue-border: #bae6fd;
+      --status-amber-bg: #fffbeb;
+      --status-amber-text: #92400e;
+      --status-amber-border: #fde68a;
+      --radius-surface: 16px;
+      --radius-control: 12px;
+      --shadow-card: 0 1px 3px rgba(20, 19, 20, 0.05);
+      --shadow-modal: 0 20px 44px rgba(20, 19, 20, 0.22);
+      --container-max: 1320px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg-ground);
+      color: var(--text-primary);
+      font-family: 'Host Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+    button, input, select, textarea { font-family: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--brand-blue);
+      outline-offset: 2px;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+    .container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 24px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-control);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sm { padding: 6px 11px; font-size: 13px; border-radius: 9px; }
+    .btn-brand { background: var(--brand-blue); color: #ffffff; border-color: var(--brand-blue); }
+    .btn-brand:hover:not(:disabled) { background: var(--brand-blue-hover); }
+    .btn-green { background: var(--action-green); color: #ffffff; border-color: var(--action-green); }
+    .btn-green:hover:not(:disabled) { background: var(--action-green-hover); }
+    .btn-orange { background: var(--action-orange); color: var(--text-primary); border-color: #d96412; }
+    .btn-orange:hover:not(:disabled) { background: var(--action-orange-hover); }
+    .btn-outline { background: #ffffff; color: var(--text-primary); border-color: var(--border-hairline); }
+    .btn-outline:hover:not(:disabled) { background: var(--bg-surface); border-color: #c5c5c4; }
+    .btn-danger { background: var(--status-red-bg); color: var(--status-red-text); border-color: var(--status-red-border); }
+    .btn-danger:hover:not(:disabled) { background: #fee2e2; }
+
+    /* Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill-blue { background: var(--status-blue-bg); color: var(--status-blue-text); border-color: var(--status-blue-border); }
+    .pill-green { background: var(--status-green-bg); color: var(--status-green-text); border-color: var(--status-green-border); }
+    .pill-red { background: var(--status-red-bg); color: var(--status-red-text); border-color: var(--status-red-border); }
+    .pill-amber { background: var(--status-amber-bg); color: var(--status-amber-text); border-color: var(--status-amber-border); }
+    .pill-neutral { background: var(--bg-surface); color: var(--text-secondary); border-color: var(--border-hairline); }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .nav-btn:hover { background: var(--bg-surface); color: var(--text-primary); }
+    .nav-btn.active { background: var(--status-blue-bg); color: var(--brand-blue); border-color: var(--status-blue-border); }
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-red { background: #dc2626; color: #ffffff; }
+    .badge-dark { background: var(--text-primary); color: #ffffff; }
+    .session-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .session-meta { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+    .session-name { font-size: 13.5px; font-weight: 600; }
+    .session-email { font-size: 12px; color: var(--text-muted); }
+
+    /* Centered Auth & Site Gate Cards */
+    .center-screen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      background: var(--bg-surface);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-surface);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .auth-title { font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-label { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text-primary);
+      background: #ffffff;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border-hairline); }
+    .error-banner {
+      background: var(--status-red-bg);
+      color: var(--status-red-text);
+      border: 1px solid var(--status-red-border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .toast-banner {
+      background: var(--status-blue-bg);
+      color: var(--status-blue-text);
+      border: 1px solid var(--status-blue-border);
+      border-radius: var(--radius-control);
+      padding: 11px 15px;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Main Content */
+    .main-area { flex: 1; padding: 24px 0 40px; }
+    .view-stack { display: flex; flex-direction: column; gap: 18px; }
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .page-title { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+    .surface-card {
+      background: #ffffff;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-surface);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* 7-Day Weekly Schedule Grid */
+    .schedule-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-surface);
+      background: #ffffff;
+      box-shadow: var(--shadow-card);
+    }
+    .schedule-grid {
+      width: 100%;
+      min-width: 1040px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .schedule-grid th {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      padding: 12px 10px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .schedule-grid th:last-child, .schedule-grid td:last-child { border-right: none; }
+    .schedule-grid th.band-col { width: 126px; }
+    .schedule-grid th.today-col { background: var(--status-blue-bg); color: var(--brand-blue); }
+    .schedule-grid th.past-col { background: #f2f2f1; color: var(--text-muted); }
+    .schedule-grid td {
+      border-bottom: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      padding: 10px 8px;
+      vertical-align: top;
+    }
+    .schedule-grid tr:last-child td { border-bottom: none; }
+    .band-label-cell {
+      background: var(--bg-surface);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+    .band-hours {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .slot-stack { display: flex; flex-direction: column; gap: 7px; }
+    .slot-card {
+      width: 100%;
+      text-align: left;
+      border-radius: 10px;
+      padding: 8px 9px;
+      border: 1px solid var(--border-hairline);
+      background: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: transform 0.1s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    .slot-card:hover { box-shadow: 0 2px 6px rgba(20, 19, 20, 0.08); border-color: var(--brand-blue); }
+    .slot-card.assigned { background: #ffffff; border-left: 3px solid var(--brand-blue); }
+    .slot-card.past { background: #f8f8f7; border-left: 3px solid #9ca3af; color: var(--text-secondary); }
+    .slot-card.uncovered {
+      background: var(--status-red-bg);
+      border: 1.5px solid #dc2626;
+      border-left: 4px solid #dc2626;
+      color: var(--status-red-text);
+    }
+    .slot-card.uncovered:hover { background: #fee2e2; }
+    .slot-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 11px; font-weight: 600; color: var(--text-muted); }
+    .slot-card.uncovered .slot-top { color: var(--status-red-text); }
+    .slot-guard { font-size: 13px; font-weight: 700; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .slot-card.uncovered .slot-guard { color: #991b1b; }
+
+    /* Alerts & Collapsible Outreach Tree */
+    .line-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+    }
+    .line-dots { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .alert-list { display: flex; flex-direction: column; gap: 12px; }
+    .alert-card {
+      background: #ffffff;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-surface);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .alert-card.open-alert { border-left: 4px solid #dc2626; }
+    .alert-card.calling-alert { border-left: 4px solid var(--action-green); }
+    .alert-card.confirm-alert { border-left: 4px solid var(--action-orange); }
+    .alert-card.resolved-alert { border-left: 4px solid #6b7280; opacity: 0.88; }
+    .alert-header-btn {
+      width: 100%;
+      background: #ffffff;
+      border: none;
+      padding: 16px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+    .alert-header-btn:hover { background: #fafafa; }
+    .alert-title { font-size: 16.5px; font-weight: 700; color: var(--text-primary); }
+    .alert-sub { font-size: 13.5px; color: var(--text-secondary); margin-top: 2px; }
+    .alert-body {
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .alert-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Visual Collapsible Outreach Tree Diagram */
+    .tree-root {
+      background: #ffffff;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .tree-root-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: var(--status-blue-bg);
+      color: var(--brand-blue);
+      border: 1px solid var(--status-blue-border);
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .tree-branches {
+      margin-left: 18px;
+      padding-left: 18px;
+      border-left: 2px solid #cbd5e1;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tree-branch { position: relative; }
+    .tree-branch::before {
+      content: '';
+      position: absolute;
+      left: -18px;
+      top: 14px;
+      width: 16px;
+      height: 2px;
+      background: #cbd5e1;
+    }
+    .branch-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .branch-toggle:hover { border-color: var(--brand-blue); }
+    .tree-leaves {
+      margin-left: 18px;
+      padding-left: 16px;
+      border-left: 2px dashed #cbd5e1;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tree-leaf {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tree-leaf::before {
+      content: '';
+      position: absolute;
+      left: -16px;
+      top: 50%;
+      width: 14px;
+      height: 2px;
+      background: #cbd5e1;
+    }
+    .tree-leaf.accepted { border-color: #16a34a; background: #f0fdf4; }
+    .tree-leaf.calling { border-color: var(--brand-blue); background: #f0f9ff; }
+    .leaf-info { display: flex; flex-direction: column; gap: 2px; }
+    .leaf-name { font-size: 14px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .leaf-meta { font-size: 12.5px; color: var(--text-muted); }
+
+    /* Queue & Tables */
+    .queue-card {
+      background: #ffffff;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-surface);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-hairline); border-radius: 12px; background: #ffffff; }
+    table.data-table { width: 100%; border-collapse: collapse; text-align: left; }
+    table.data-table th {
+      background: var(--bg-surface);
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    table.data-table td {
+      padding: 10px 12px;
+      font-size: 13.5px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 19, 20, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-dialog {
+      width: 100%;
+      max-width: 620px;
+      background: #ffffff;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-surface);
+      box-shadow: var(--shadow-modal);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 16px 20px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .code-pre {
+      background: var(--bg-inverse);
+      color: var(--text-inverse);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    /* Footer */
+    .app-footer {
+      border-top: 1px solid var(--border-hairline);
+      background: #ffffff;
+      padding: 16px 0;
+      margin-top: auto;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-link {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .footer-link:hover { color: var(--brand-blue); text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .queue-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header id="appHeader" class="app-header hidden">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <button type="button" class="brand-title" onclick="navigateTo('/schedule')">GUARDTECK DISPATCH CONSOLE</button>
+        <span id="headerSitePill" class="pill pill-blue hidden"></span>
+        <span id="headerModePill" class="pill pill-amber">DRY RUN</span>
+      </div>
+
+      <nav class="nav-bar" aria-label="Main navigation">
+        <button type="button" id="navSite" class="nav-btn" onclick="navigateTo('/site')">Sites</button>
+        <button type="button" id="navSchedule" class="nav-btn" onclick="navigateTo('/schedule')">Weekly Schedule</button>
+        <button type="button" id="navAlerts" class="nav-btn" onclick="navigateTo('/alerts')">
+          Alerts <span id="headerAlertsBadge" class="badge-count badge-red">0</span>
+        </button>
+        <button type="button" id="navQueue" class="nav-btn" onclick="navigateTo('/queue')">
+          Approval Queue <span id="headerQueueBadge" class="badge-count badge-dark">0</span>
+        </button>
+      </nav>
+
+      <div class="session-bar">
+        <div class="session-meta">
+          <span id="sessionUserName" class="session-name"></span>
+          <span id="sessionUserRole" class="session-email"></span>
+        </div>
+        <button type="button" id="adminResetBtn" class="btn btn-outline btn-sm hidden" onclick="resetMvpDemo()">Reset Demo</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="signOut()">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: LOGIN (/login) -->
+  <section id="viewLogin" class="center-screen hidden">
+    <div class="auth-card">
+      <div>
+        <h1 class="auth-title">GUARDTECK DISPATCH CONSOLE</h1>
+      </div>
+
+      <button type="button" class="btn btn-brand" style="width:100%;" onclick="toggleSsoForm()">
+        Sign in with Microsoft
+      </button>
+
+      <form id="msSsoForm" class="hidden" style="display:flex;flex-direction:column;gap:12px;background:var(--bg-surface);padding:14px;border-radius:12px;border:1px solid var(--border-hairline);" onsubmit="handleSsoSubmit(event)">
+        <div class="field-group">
+          <label for="ssoName" class="field-label">Microsoft Display Name</label>
+          <input id="ssoName" type="text" class="field-input" placeholder="Your Full Name" required>
+        </div>
+        <div class="field-group">
+          <label for="ssoEmail" class="field-label">Microsoft Work Email</label>
+          <input id="ssoEmail" type="email" class="field-input" placeholder="you@guardteck.com" required>
+        </div>
+        <div class="field-group">
+          <label for="ssoRole" class="field-label">Session Role (MVP Testing)</label>
+          <select id="ssoRole" class="field-select">
+            <option value="ADMIN">ADMIN (Full Access + Historical Backdate Override)</option>
+            <option value="DISPATCHER">DISPATCHER (Active Shifts Only — Past Shifts Locked)</option>
+          </select>
+        </div>
+        <div id="ssoError" class="error-banner hidden"></div>
+        <button type="submit" class="btn btn-brand">Continue with Microsoft Token</button>
+      </form>
+
+      <div class="divider">For testing only</div>
+
+      <form style="display:flex;flex-direction:column;gap:12px;" onsubmit="handleTestLogin(event)">
+        <div class="field-group">
+          <label for="testUsername" class="field-label">Username</label>
+          <input id="testUsername" type="text" class="field-input" value="admin" autocomplete="username" required>
+        </div>
+        <div class="field-group">
+          <label for="testPassword" class="field-label">Password</label>
+          <input id="testPassword" type="password" class="field-input" value="admin" autocomplete="current-password" required>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-muted);">
+          Test accounts: <code>admin</code> / <code>admin</code> (Admin) or <code>dispatcher</code> / <code>dispatcher</code> (Dispatcher)
+        </div>
+        <div id="testLoginError" class="error-banner hidden"></div>
+        <button type="submit" class="btn btn-outline">Sign in with Test Credentials</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- VIEW 2: SITE ACCESS GATE (/site) -->
+  <section id="viewSite" class="center-screen hidden">
+    <div class="auth-card" style="max-width:540px;">
+      <div>
+        <h1 class="auth-title">Select Assigned Site</h1>
+      </div>
+      <div id="siteSelectError" class="error-banner hidden"></div>
+      <div class="field-group">
+        <label for="sitePickerSelect" class="field-label">Authorized Site</label>
+        <select id="sitePickerSelect" class="field-select"></select>
+      </div>
+      <div id="siteSummaryBox" style="background:var(--bg-surface);border:1px solid var(--border-hairline);border-radius:12px;padding:14px;font-size:14px;display:flex;flex-direction:column;gap:6px;"></div>
+      <button type="button" class="btn btn-brand" style="width:100%;padding:12px;" onclick="startSelectedSite()">
+        Start
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN AUTHENTICATED WORKSPACE -->
+  <main id="appMain" class="main-area hidden">
+    <div class="container">
+      <div id="statusToast" class="toast-banner hidden" style="margin-bottom:16px;" role="status" aria-live="polite">
+        <span id="statusToastText"></span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="hideToast()">Dismiss</button>
+      </div>
+
+      <!-- VIEW 3: WEEKLY SITE SCHEDULE (/schedule) -->
+      <section id="viewSchedule" class="view-stack hidden">
+        <div class="page-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h1 id="scheduleSiteTitle" class="page-title">Weekly Schedule</h1>
+            <span id="scheduleStatsPill" class="pill pill-neutral tabular"></span>
+            <span id="scheduleUncoveredPill" class="pill pill-red tabular"></span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="refreshSchedule()">Refresh</button>
+            <button type="button" class="btn btn-orange btn-sm" onclick="navigateTo('/alerts')">Open Alerts</button>
+          </div>
+        </div>
+
+        <div class="schedule-wrap">
+          <table class="schedule-grid" aria-label="7-day 24-hour site schedule">
+            <thead id="scheduleGridHead"></thead>
+            <tbody id="scheduleGridBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 4: ALERTS & COLLAPSIBLE OUTREACH TREE (/alerts) -->
+      <section id="viewAlerts" class="view-stack hidden">
+        <div class="page-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h1 class="page-title">Site Alerts</h1>
+            <span id="alertsCountPill" class="pill pill-red tabular">0 Active</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="alertsFilterActive" class="btn btn-brand btn-sm" onclick="setAlertsFilter('ACTIVE')">Active</button>
+            <button type="button" id="alertsFilterAll" class="btn btn-outline btn-sm" onclick="setAlertsFilter('ALL')">All</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="refreshAlerts()">Refresh</button>
+          </div>
+        </div>
+
+        <div class="line-strip">
+          <div>
+            <strong>Outbound Calling Pool:</strong>
+            <span id="alertsLinesSummary" class="tabular" style="margin-left:6px;">0 / 5 Busy</span>
+          </div>
+          <div id="alertsLineDots" class="line-dots"></div>
+        </div>
+
+        <div id="alertsContainer" class="alert-list"></div>
+      </section>
+
+      <!-- VIEW 5: APPROVAL QUEUE (/queue) -->
+      <section id="viewQueue" class="view-stack hidden">
+        <div class="page-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h1 class="page-title">Approval Queue</h1>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="queueFilterPending" class="btn btn-brand btn-sm" onclick="setQueueFilter('PENDING')">Pending</button>
+            <button type="button" id="queueFilterAll" class="btn btn-outline btn-sm" onclick="setQueueFilter('ALL')">All</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="refreshQueue()">Refresh</button>
+          </div>
+        </div>
+
+        <div id="queueList" style="display:flex;flex-direction:column;gap:14px;"></div>
+
+        <div class="surface-card" style="margin-top:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px;flex-wrap:wrap;">
+            <h2 style="font-size:17px;font-weight:700;">Confirmation Notifications (Teams &amp; Outlook)</h2>
+            <span id="notifCountPill" class="pill pill-neutral tabular">0 Sent</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Channel</th>
+                  <th>Mode</th>
+                  <th>Recipient</th>
+                  <th>Subject</th>
+                  <th>Status</th>
+                  <th>Timestamp</th>
+                  <th>Payload</th>
+                </tr>
+              </thead>
+              <tbody id="notificationsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MINIMAL FOOTER -->
+  <footer id="appFooter" class="app-footer hidden">
+    <div class="container footer-inner">
+      <span>&copy; <span id="footerYear"></span> GUARDTECK DISPATCH CONSOLE</span>
+      <div class="footer-links">
+        <button type="button" class="footer-link" onclick="navigateTo('/site')">Sites</button>
+        <button type="button" class="footer-link" onclick="navigateTo('/schedule')">Weekly Schedule</button>
+        <button type="button" class="footer-link" onclick="navigateTo('/alerts')">Alerts</button>
+        <button type="button" class="footer-link" onclick="navigateTo('/queue')">Approval Queue</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: SHIFT SLOT ACTION MODAL -->
+  <div id="slotModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" onclick="handleBackdrop(event, 'slotModal')">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="slotModalTitle" style="font-size:17px;font-weight:700;">Shift Details</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('slotModal')">Close</button>
+      </div>
+      <div id="slotModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: MANUAL CALL / MANUAL OVERRIDE MODAL -->
+  <div id="manualModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" onclick="handleBackdrop(event, 'manualModal')">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="manualModalTitle" style="font-size:17px;font-weight:700;">Manual Dispatcher Action</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('manualModal')">Close</button>
+      </div>
+      <div id="manualModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: TRANSCRIPT / NOTIFICATION PAYLOAD VIEWER -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" onclick="handleBackdrop(event, 'detailModal')">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="detailModalTitle" style="font-size:17px;font-weight:700;">Details</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('detailModal')">Close</button>
+      </div>
+      <div class="modal-body">
+        <pre id="detailModalPre" class="code-pre"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOKEN_KEY = 'guardteck_jwt_token';
+    const USER_KEY = 'guardteck_user_profile';
+    const SITE_KEY = 'guardteck_active_site';
+
+    const state = {
+      user: null,
+      sites: [],
+      activeSite: localStorage.getItem(SITE_KEY) || '',
+      schedule: null,
+      alertsData: null,
+      lines: null,
+      approvals: [],
+      notifications: [],
+      alertsFilter: 'ACTIVE',
+      queueFilter: 'PENDING',
+      expandedAlertIds: new Set(),
+      collapsedBranches: new Set(),
+      pollTimer: null
+    };
+
+    function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
+    function getStoredUser() {
+      try { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch { return null; }
+    }
+    function saveAuth(token, user) {
+      localStorage.setItem(TOKEN_KEY, token);
+      localStorage.setItem(USER_KEY, JSON.stringify(user));
+      state.user = user;
+    }
+    function signOut() {
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
+      localStorage.removeItem(SITE_KEY);
+      state.user = null;
+      state.activeSite = '';
+      stopPolling();
+      navigateTo('/login', true);
+    }
+
+    async function apiFetch(url, options = {}) {
+      const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+      const token = getToken();
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      const res = await fetch(url, Object.assign({}, options, { headers }));
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        signOut();
+        throw new Error(data.error || 'Session expired');
+      }
+      if (!res.ok) {
+        throw new Error(data.error || data.message || ('Request failed (' + res.status + ')'));
+      }
+      return data;
+    }
+
+    function toggleSsoForm() {
+      const f = document.getElementById('msSsoForm');
+      f.classList.toggle('hidden');
+      if (!f.classList.contains('hidden')) document.getElementById('ssoName').focus();
+    }
+
+    async function handleSsoSubmit(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('ssoError');
+      errEl.classList.add('hidden');
+      try {
+        const res = await apiFetch('/api/v1/auth/sso', {
+          method: 'POST',
+          body: JSON.stringify({
+            name: document.getElementById('ssoName').value.trim(),
+            email: document.getElementById('ssoEmail').value.trim(),
+            role: document.getElementById('ssoRole').value
+          })
+        });
+        saveAuth(res.token, res.user);
+        navigateTo('/site');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    async function handleTestLogin(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('testLoginError');
+      errEl.classList.add('hidden');
+      try {
+        const res = await apiFetch('/api/v1/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            username: document.getElementById('testUsername').value.trim(),
+            password: document.getElementById('testPassword').value.trim()
+          })
+        });
+        saveAuth(res.token, res.user);
+        navigateTo('/site');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function navigateTo(targetPath, replace = false) {
+      const urlObj = new URL(targetPath, window.location.origin);
+      let path = urlObj.pathname;
+      const token = getToken();
+      if (!token && path !== '/login') path = '/login';
+      else if (token && path === '/login') path = state.activeSite ? '/schedule' : '/site';
+      else if (token && path === '/') path = state.activeSite ? '/schedule' : '/site';
+      else if (token && !state.activeSite && (path === '/schedule' || path === '/alerts')) path = '/site';
+
+      const openAlertParam = urlObj.searchParams.get('open');
+      if (openAlertParam) state.expandedAlertIds.add(openAlertParam);
+
+      const full = path + (urlObj.search || '');
+      if (replace) window.history.replaceState({}, '', full);
+      else window.history.pushState({}, '', full);
+      renderRoute(path);
+    }
+
+    window.addEventListener('popstate', () => {
+      renderRoute(window.location.pathname);
+    });
+
+    function renderRoute(path) {
+      const token = getToken();
+      const user = state.user || getStoredUser();
+      state.user = user;
+
+      const header = document.getElementById('appHeader');
+      const main = document.getElementById('appMain');
+      const footer = document.getElementById('appFooter');
+      const viewLogin = document.getElementById('viewLogin');
+      const viewSite = document.getElementById('viewSite');
+      const viewSchedule = document.getElementById('viewSchedule');
+      const viewAlerts = document.getElementById('viewAlerts');
+      const viewQueue = document.getElementById('viewQueue');
+
+      viewLogin.classList.add('hidden');
+      viewSite.classList.add('hidden');
+      viewSchedule.classList.add('hidden');
+      viewAlerts.classList.add('hidden');
+      viewQueue.classList.add('hidden');
+
+      if (!token || !user || path === '/login') {
+        header.classList.add('hidden');
+        main.classList.add('hidden');
+        footer.classList.add('hidden');
+        viewLogin.classList.remove('hidden');
+        stopPolling();
+        return;
+      }
+
+      header.classList.remove('hidden');
+      footer.classList.remove('hidden');
+      document.getElementById('sessionUserName').textContent = user.name;
+      document.getElementById('sessionUserRole').textContent = user.role + ' · ' + user.email;
+      document.getElementById('adminResetBtn').classList.toggle('hidden', user.role !== 'ADMIN');
+
+      const sitePill = document.getElementById('headerSitePill');
+      if (state.activeSite) {
+        sitePill.textContent = 'Site ' + state.activeSite;
+        sitePill.classList.remove('hidden');
+      } else {
+        sitePill.classList.add('hidden');
+      }
+
+      ['navSite', 'navSchedule', 'navAlerts', 'navQueue'].forEach(id => document.getElementById(id).classList.remove('active'));
+
+      if (path === '/site') {
+        main.classList.add('hidden');
+        viewSite.classList.remove('hidden');
+        document.getElementById('navSite').classList.add('active');
+        stopPolling();
+        loadSitesForGate();
+      } else if (path === '/alerts') {
+        main.classList.remove('hidden');
+        viewAlerts.classList.remove('hidden');
+        document.getElementById('navAlerts').classList.add('active');
+        refreshAlerts();
+        startPolling();
+      } else if (path === '/queue') {
+        main.classList.remove('hidden');
+        viewQueue.classList.remove('hidden');
+        document.getElementById('navQueue').classList.add('active');
+        refreshQueue();
+        startPolling();
+      } else {
+        main.classList.remove('hidden');
+        viewSchedule.classList.remove('hidden');
+        document.getElementById('navSchedule').classList.add('active');
+        refreshSchedule();
+        startPolling();
+      }
+    }
+
+    function startPolling() {
+      stopPolling();
+      state.pollTimer = setInterval(() => {
+        const p = window.location.pathname;
+        if (!getToken()) return;
+        if (p === '/alerts') refreshAlerts(true);
+        else if (p === '/schedule') refreshSchedule(true);
+        else if (p === '/queue') refreshQueue(true);
+      }, 2500);
+    }
+
+    function stopPolling() {
+      if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
+    }
+
+    /* SITE ACCESS GATE (/site) */
+    async function loadSitesForGate() {
+      const errEl = document.getElementById('siteSelectError');
+      errEl.classList.add('hidden');
+      try {
+        state.sites = await apiFetch('/api/v1/sites');
+        const sel = document.getElementById('sitePickerSelect');
+        sel.innerHTML = state.sites.map(s =>
+          `<option value="${escapeAttr(s.code)}">${escapeHtml(s.code + ' — ' + s.name)} (${s.guardCount} Guards)</option>`
+        ).join('');
+        if (state.activeSite && state.sites.some(s => s.code === state.activeSite)) {
+          sel.value = state.activeSite;
+        }
+        sel.onchange = renderSelectedSiteBox;
+        renderSelectedSiteBox();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function renderSelectedSiteBox() {
+      const code = document.getElementById('sitePickerSelect').value;
+      const site = state.sites.find(s => s.code === code);
+      const box = document.getElementById('siteSummaryBox');
+      if (!site) { box.innerHTML = ''; return; }
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>${escapeHtml(site.code + ' — ' + site.name)}</strong>
+          <span class="pill ${site.authorized ? 'pill-green' : 'pill-red'}">${site.authorized ? 'Authorized' : 'Restricted'}</span>
+        </div>
+        <div style="color:var(--text-secondary);">Region: ${escapeHtml(site.region)} &bull; ${site.guardCount} Trained Guards &bull; ${site.openAlertCount} Open Alert${site.openAlertCount === 1 ? '' : 's'}</div>
+      `;
+    }
+
+    async function startSelectedSite() {
+      const code = document.getElementById('sitePickerSelect').value;
+      const errEl = document.getElementById('siteSelectError');
+      errEl.classList.add('hidden');
+      try {
+        await apiFetch('/api/v1/sites/' + encodeURIComponent(code) + '/access');
+        state.activeSite = code;
+        localStorage.setItem(SITE_KEY, code);
+        navigateTo('/schedule');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    /* WEEKLY SITE SCHEDULE (/schedule) */
+    async function refreshSchedule(silent = false) {
+      if (!state.activeSite) return;
+      try {
+        const data = await apiFetch('/api/v1/sites/' + encodeURIComponent(state.activeSite) + '/schedule');
+        state.schedule = data;
+        updateHeaderBadges(data.summary.openAlerts, data.summary.pendingApprovals, data.modes);
+        renderScheduleGrid();
+      } catch (err) {
+        if (!silent) showToast(err.message);
+      }
+    }
+
+    function updateHeaderBadges(openAlerts, pendingApprovals, modes) {
+      if (typeof openAlerts === 'number') {
+        document.getElementById('headerAlertsBadge').textContent = openAlerts;
+      }
+      if (typeof pendingApprovals === 'number') {
+        document.getElementById('headerQueueBadge').textContent = pendingApprovals;
+      }
+      if (modes && modes.callingMode) {
+        const pill = document.getElementById('headerModePill');
+        pill.textContent = modes.callingMode === 'mock' ? 'DRY RUN' : 'LIVE';
+        pill.className = 'pill ' + (modes.callingMode === 'mock' ? 'pill-amber' : 'pill-green');
+      }
+    }
+
+    function renderScheduleGrid() {
+      const data = state.schedule;
+      if (!data) return;
+      document.getElementById('scheduleSiteTitle').textContent = data.site.code + ' — ' + data.site.name;
+      document.getElementById('scheduleStatsPill').textContent = data.summary.totalGuards + ' Guards · ' + data.summary.totalSlots + ' Weekly Slots';
+      const uncovEl = document.getElementById('scheduleUncoveredPill');
+      uncovEl.textContent = data.summary.uncoveredSlots + ' Uncovered';
+      uncovEl.className = 'pill tabular ' + (data.summary.uncoveredSlots > 0 ? 'pill-red' : 'pill-green');
+
+      const head = document.getElementById('scheduleGridHead');
+      head.innerHTML = '<tr><th class="band-col">Shift Band</th>' + data.days.map(d => {
+        const cls = d.isToday ? 'today-col' : (d.isPastDay ? 'past-col' : '');
+        const tag = d.isToday ? ' (Today)' : (d.isPastDay ? ' (Past)' : '');
+        return `<th class="${cls}">${escapeHtml(d.weekdayLabel + tag)}<div style="font-size:11px;font-weight:500;opacity:0.8;" class="tabular">${escapeHtml(d.dateLabel)}</div></th>`;
+      }).join('') + '</tr>';
+
+      const bands = [
+        { key: 'MORNING', label: 'Morning', hours: '0700 - 1500' },
+        { key: 'EVENING', label: 'Evening', hours: '1500 - 2300' },
+        { key: 'NIGHT', label: 'Night', hours: '2300 - 0700' }
+      ];
+
+      const body = document.getElementById('scheduleGridBody');
+      body.innerHTML = bands.map(b => {
+        const cells = data.days.map(day => {
+          const slots = day.bands[b.key] || [];
+          const inner = slots.map(slot => {
+            const cls = slot.isUncovered ? 'uncovered' : (slot.isPast ? 'past' : 'assigned');
+            const label = slot.isUncovered
+              ? ('UNCOVERED' + (slot.alert ? ' · Alert #' + slot.alert.alertNumber : ''))
+              : (slot.assignedGuard ? slot.assignedGuard.name : 'Assigned');
+            const lockNote = slot.isPast ? (slot.canEdit ? 'Admin Backdate' : 'Locked') : ('Slot ' + slot.slotIndex);
+            const alertPill = slot.alert && slot.alert.status === 'AI_CALLING'
+              ? '<span style="color:#15803d;font-weight:700;">AI Calling</span>'
+              : (slot.alert && slot.alert.status === 'AWAITING_CONFIRMATION'
+                ? '<span style="color:#9a3412;font-weight:700;">Confirm</span>'
+                : '');
+            return `
+              <button type="button" class="slot-card ${cls}" onclick="openSlotModal('${escapeAttr(slot.id)}')">
+                <div class="slot-top">
+                  <span>${escapeHtml(lockNote)}</span>
+                  ${alertPill || '<span class="tabular">' + escapeHtml(slot.externalId) + '</span>'}
+                </div>
+                <div class="slot-guard">${escapeHtml(label)}</div>
+              </button>
+            `;
+          }).join('');
+          return `<td><div class="slot-stack">${inner}</div></td>`;
+        }).join('');
+        return `<tr><td class="band-label-cell">${b.label}<span class="band-hours tabular">${b.hours}</span></td>${cells}</tr>`;
+      }).join('');
+    }
+
+    function findSlotById(shiftId) {
+      if (!state.schedule) return null;
+      for (const day of state.schedule.days) {
+        for (const band of ['MORNING', 'EVENING', 'NIGHT']) {
+          const found = (day.bands[band] || []).find(s => s.id === shiftId);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    function openSlotModal(shiftId) {
+      const slot = findSlotById(shiftId);
+      if (!slot) return;
+      document.getElementById('slotModalTitle').textContent = slot.externalId + ' — ' + slot.shiftBand + ' (Slot ' + slot.slotIndex + ')';
+
+      const guardOptions = (state.schedule.guards || [])
+        .filter(g => !g.dncFlag && g.status === 'ACTIVE')
+        .map(g => `<option value="${escapeAttr(g.id)}" ${slot.assignedGuard && slot.assignedGuard.id === g.id ? 'selected' : ''}>${escapeHtml(g.name + ' (' + g.externalId + ' · ' + g.phone + ')')}</option>`)
+        .join('');
+
+      const lockedBanner = !slot.canEdit
+        ? '<div class="error-banner">Historical shift is locked. Only an ADMIN is authorized to modify or backdate past shift records.</div>'
+        : (slot.isPast ? '<div class="pill pill-amber" style="align-self:flex-start;">ADMIN Backdate Override Authorized</div>' : '');
+
+      const alertAction = slot.alert && slot.isUncovered
+        ? `<button type="button" class="btn btn-green" onclick="closeModal('slotModal');navigateTo('/alerts?open=${escapeAttr(slot.alert.id)}')">Open Alert #${slot.alert.alertNumber} &amp; AI Outreach</button>`
+        : '';
+
+      const callOffBtn = !slot.isUncovered
+        ? `<button type="button" class="btn btn-danger" ${!slot.canEdit ? 'disabled' : ''} onclick="submitCallOff('${escapeAttr(slot.id)}')">Report Call-Off (Move to Alerts)</button>`
+        : '';
+
+      document.getElementById('slotModalBody').innerHTML = `
+        <div style="background:var(--bg-surface);border:1px solid var(--border-hairline);border-radius:10px;padding:12px;font-size:13.5px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div><strong>Window:</strong> <span class="tabular">${escapeHtml(slot.timeWindow)}</span></div>
+          <div><strong>Pay Rate:</strong> <span class="tabular">$${slot.payRateHourly.toFixed(2)}/hr</span></div>
+          <div><strong>Status:</strong> ${escapeHtml(slot.status)}</div>
+          <div><strong>Assigned:</strong> ${slot.assignedGuard ? escapeHtml(slot.assignedGuard.name) : '<strong style="color:#991b1b;">UNCOVERED</strong>'}</div>
+        </div>
+        ${lockedBanner}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${alertAction}
+          ${callOffBtn}
+        </div>
+        <form style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--border-hairline);padding-top:12px;" onsubmit="submitSlotAssign(event, '${escapeAttr(slot.id)}')">
+          <div class="field-group">
+            <label for="slotAssignSelect" class="field-label">Manual Override — Assign / Reassign Guard</label>
+            <select id="slotAssignSelect" class="field-select" ${!slot.canEdit ? 'disabled' : ''}>${guardOptions}</select>
+          </div>
+          <div class="field-group">
+            <label for="slotAssignNotes" class="field-label">Dispatcher Note (Optional)</label>
+            <input id="slotAssignNotes" type="text" class="field-input" placeholder="e.g., Confirmed directly by phone" ${!slot.canEdit ? 'disabled' : ''}>
+          </div>
+          <button type="submit" class="btn btn-brand" ${!slot.canEdit ? 'disabled' : ''}>Save Assignment &amp; Send Confirmation</button>
+        </form>
+      `;
+      document.getElementById('slotModal').classList.remove('hidden');
+    }
+
+    async function submitCallOff(shiftId) {
+      try {
+        const res = await apiFetch('/api/v1/shifts/' + encodeURIComponent(shiftId) + '/call-off', { method: 'POST', body: '{}' });
+        closeModal('slotModal');
+        showToast('Call-off recorded. Alert #' + res.alert.alertNumber + ' added to Alerts tab.');
+        await refreshSchedule();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function submitSlotAssign(e, shiftId) {
+      e.preventDefault();
+      try {
+        const personId = document.getElementById('slotAssignSelect').value;
+        const notes = document.getElementById('slotAssignNotes').value.trim();
+        const res = await apiFetch('/api/v1/shifts/' + encodeURIComponent(shiftId) + '/assign', {
+          method: 'POST',
+          body: JSON.stringify({ personId, notes })
+        });
+        closeModal('slotModal');
+        showToast('Assigned ' + res.assignedGuard + ' to ' + res.shiftExternalId + '. Teams & Outlook confirmation (' + res.notifications.mode + ') logged.');
+        await refreshSchedule();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    /* ALERTS VIEW & COLLAPSIBLE OUTREACH TREE (/alerts) */
+    function setAlertsFilter(mode) {
+      state.alertsFilter = mode;
+      document.getElementById('alertsFilterActive').className = 'btn btn-sm ' + (mode === 'ACTIVE' ? 'btn-brand' : 'btn-outline');
+      document.getElementById('alertsFilterAll').className = 'btn btn-sm ' + (mode === 'ALL' ? 'btn-brand' : 'btn-outline');
+      renderAlertsView();
+    }
+
+    async function refreshAlerts(silent = false) {
+      if (!state.activeSite) return;
+      try {
+        const [alertsData, linesData, approvals] = await Promise.all([
+          apiFetch('/api/v1/sites/' + encodeURIComponent(state.activeSite) + '/alerts'),
+          apiFetch('/api/v1/lines'),
+          apiFetch('/api/v1/approvals')
+        ]);
+        state.alertsData = alertsData;
+        state.lines = linesData;
+        state.approvals = approvals;
+        const pendingCount = approvals.filter(a => a.status === 'PENDING').length;
+        updateHeaderBadges(alertsData.counts.active, pendingCount, { callingMode: alertsData.callingMode });
+        renderAlertsView();
+      } catch (err) {
+        if (!silent) showToast(err.message);
+      }
+    }
+
+    function toggleAlertExpand(alertId) {
+      if (state.expandedAlertIds.has(alertId)) state.expandedAlertIds.delete(alertId);
+      else state.expandedAlertIds.add(alertId);
+      renderAlertsView();
+    }
+
+    function toggleBranchCollapse(key) {
+      if (state.collapsedBranches.has(key)) state.collapsedBranches.delete(key);
+      else state.collapsedBranches.add(key);
+      renderAlertsView();
+    }
+
+    function renderAlertsView() {
+      const data = state.alertsData;
+      if (!data) return;
+
+      document.getElementById('alertsCountPill').textContent = data.counts.active + ' Active';
+      if (state.lines) {
+        document.getElementById('alertsLinesSummary').textContent = state.lines.activeCount + ' / ' + state.lines.totalChannels + ' Busy';
+        document.getElementById('alertsLineDots').innerHTML = state.lines.lines.map(l =>
+          `<span class="pill ${l.status === 'Busy' ? 'pill-green' : 'pill-neutral'} tabular">${escapeHtml(l.lineLabel)}: ${l.status === 'Busy' ? escapeHtml(l.guardName || 'Busy') : 'Idle'}</span>`
+        ).join('');
+      }
+
+      const items = state.alertsFilter === 'ACTIVE'
+        ? data.alerts.filter(a => a.status !== 'RESOLVED')
+        : data.alerts;
+
+      const container = document.getElementById('alertsContainer');
+      if (items.length === 0) {
+        container.innerHTML = '<div class="surface-card" style="text-align:center;color:var(--text-secondary);padding:28px;">No alerts in this view.</div>';
+        return;
+      }
+
+      container.innerHTML = items.map(a => {
+        const isOpen = state.expandedAlertIds.has(a.id);
+        const cardCls = a.status === 'RESOLVED' ? 'resolved-alert'
+          : a.status === 'AI_CALLING' ? 'calling-alert'
+          : a.status === 'AWAITING_CONFIRMATION' ? 'confirm-alert'
+          : 'open-alert';
+        const statusPill = a.status === 'RESOLVED' ? '<span class="pill pill-neutral">Resolved</span>'
+          : a.status === 'AI_CALLING' ? '<span class="pill pill-green">AI Calling Live</span>'
+          : a.status === 'AWAITING_CONFIRMATION' ? '<span class="pill pill-amber">Awaiting Confirmation</span>'
+          : '<span class="pill pill-red">Uncovered</span>';
+
+        const contactedBranchKey = a.id + ':contacted';
+        const uncontactedBranchKey = a.id + ':uncontacted';
+        const contactedCollapsed = state.collapsedBranches.has(contactedBranchKey);
+        const uncontactedCollapsed = state.collapsedBranches.has(uncontactedBranchKey);
+
+        let treeHtml = '';
+        if (!a.tree.populated) {
+          treeHtml = `
+            <div class="tree-root" style="text-align:center;color:var(--text-secondary);padding:20px;">
+              <strong>Outreach Tree Not Populated Yet</strong>
+              <div style="font-size:13.5px;margin-top:4px;">Press the green <strong>Start AI Calling</strong> button to initiate dry-run calls and grow the outreach tree, or use Manual Override at any time.</div>
+            </div>
+          `;
+        } else {
+          const contactedLeaves = a.tree.contacted.length === 0
+            ? '<div style="font-size:13px;color:var(--text-muted);padding:4px 0;">Dialing first wave...</div>'
+            : a.tree.contacted.map(c => {
+                const leafCls = c.outcomeCode === 'TENTATIVE_ACCEPT' ? 'accepted'
+                  : (c.status === 'IN_PROGRESS' || c.status === 'RINGING') ? 'calling' : '';
+                const badgeCls = c.outcomeCode === 'TENTATIVE_ACCEPT' ? 'pill-green'
+                  : c.outcomeCode === 'DECLINE' ? 'pill-red'
+                  : (c.status === 'IN_PROGRESS' || c.status === 'RINGING') ? 'pill-blue'
+                  : 'pill-amber';
+                const confirmBtn = c.approvalId && a.status !== 'RESOLVED'
+                  ? `<button type="button" class="btn btn-orange btn-sm" onclick="confirmApprovalFromAlert('${escapeAttr(c.approvalId)}')">Confirm &amp; Notify</button>`
+                  : '';
+                return `
+                  <div class="tree-leaf ${leafCls}">
+                    <div class="leaf-info">
+                      <div class="leaf-name">
+                        <span>${escapeHtml(c.guardName)}</span>
+                        <span class="pill pill-neutral tabular">${escapeHtml(c.guardExternalId)}</span>
+                        <span class="pill ${badgeCls}">${escapeHtml(c.outcomeLabel)}</span>
+                        <span class="pill pill-neutral">${c.source === 'MANUAL' ? 'Manual' : 'AI'}</span>
+                      </div>
+                      <div class="leaf-meta tabular">${escapeHtml(c.phone)} &bull; ${escapeHtml(c.timestamp)}${c.summary ? ' &bull; ' + escapeHtml(c.summary) : ''}</div>
+                    </div>
+                    <div style="display:flex;gap:6px;align-items:center;">
+                      ${confirmBtn}
+                      ${c.transcript ? `<button type="button" class="btn btn-outline btn-sm" onclick="openTranscriptModal('${escapeAttr(c.guardName)}', '${escapeAttr(c.callLogId)}', '${escapeAttr(a.id)}')">Transcript</button>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('');
+
+          const uncontactedLeaves = a.tree.notYetContacted.length === 0
+            ? '<div style="font-size:13px;color:var(--text-muted);padding:4px 0;">All eligible guards contacted.</div>'
+            : a.tree.notYetContacted.map(g => `
+                <div class="tree-leaf">
+                  <div class="leaf-info">
+                    <div class="leaf-name">
+                      <span>${escapeHtml(g.guardName)}</span>
+                      <span class="pill pill-neutral tabular">${escapeHtml(g.guardExternalId)}</span>
+                      <span class="pill pill-neutral">${escapeHtml(g.queuedState)}</span>
+                    </div>
+                    <div class="leaf-meta tabular">${escapeHtml(g.phone)} &bull; ${(g.eligibilityCodes || []).join(', ')}</div>
+                  </div>
+                  ${a.status !== 'RESOLVED' ? `<button type="button" class="btn btn-outline btn-sm" onclick="openManualCallModal('${escapeAttr(a.id)}', '${escapeAttr(g.guardId)}')">Call Manually</button>` : ''}
+                </div>
+              `).join('');
+
+          treeHtml = `
+            <div class="tree-root">
+              <div class="tree-root-node">
+                Alert #${a.alertNumber} &bull; ${escapeHtml(a.shift.externalId)} (${escapeHtml(a.shift.shiftBand)})
+              </div>
+              <div class="tree-branches">
+                <div class="tree-branch">
+                  <button type="button" class="branch-toggle" onclick="toggleBranchCollapse('${escapeAttr(contactedBranchKey)}')">
+                    <span>${contactedCollapsed ? '[+]' : '[-]'}</span>
+                    <span>Contacted Guards (${a.tree.contactedCount})</span>
+                    <span class="pill pill-green">${a.tree.acceptedCount} Accepted</span>
+                    <span class="pill pill-red">${a.tree.declinedCount} Declined</span>
+                    <span class="pill pill-amber">${a.tree.noAnswerCount} No Answer/VM</span>
+                  </button>
+                  <div class="tree-leaves ${contactedCollapsed ? 'hidden' : ''}">${contactedLeaves}</div>
+                </div>
+
+                <div class="tree-branch">
+                  <button type="button" class="branch-toggle" onclick="toggleBranchCollapse('${escapeAttr(uncontactedBranchKey)}')">
+                    <span>${uncontactedCollapsed ? '[+]' : '[-]'}</span>
+                    <span>Not Yet Contacted (${a.tree.notYetContactedCount})</span>
+                  </button>
+                  <div class="tree-leaves ${uncontactedCollapsed ? 'hidden' : ''}">${uncontactedLeaves}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        const aiButton = a.status === 'RESOLVED'
+          ? `<span class="pill pill-green">Covered by ${escapeHtml(a.shift.assignedGuard ? a.shift.assignedGuard.name : 'Guard')} (By ${escapeHtml(a.resolvedBy || '')})</span>`
+          : a.status === 'AI_CALLING'
+            ? `<button type="button" class="btn btn-danger" onclick="stopAiForAlert('${escapeAttr(a.id)}')">Stop AI Calling</button>`
+            : `<button type="button" class="btn btn-green" onclick="startAiForAlert('${escapeAttr(a.id)}')">Start AI Calling</button>`;
+
+        return `
+          <article class="alert-card ${cardCls}">
+            <button type="button" class="alert-header-btn" onclick="toggleAlertExpand('${escapeAttr(a.id)}')">
+              <div>
+                <div class="alert-title">Alert #${a.alertNumber} — ${escapeHtml(a.shift.externalId)} (${escapeHtml(a.shift.shiftBand)} · Slot ${a.shift.slotIndex})</div>
+                <div class="alert-sub tabular">${escapeHtml(a.shift.timeWindow)} &bull; $${a.shift.payRateHourly.toFixed(2)}/hr &bull; ${escapeHtml(a.reason.replace('_', ' '))}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                ${statusPill}
+                <span class="pill pill-neutral">${isOpen ? 'Hide Tree' : 'Expand'}</span>
+              </div>
+            </button>
+            <div class="alert-body ${isOpen ? '' : 'hidden'}">
+              <div class="alert-actions">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  ${aiButton}
+                </div>
+                ${a.status !== 'RESOLVED' ? `
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="openManualCallModal('${escapeAttr(a.id)}', '')">Manual Call / Log Result</button>
+                    <button type="button" class="btn btn-brand btn-sm" onclick="openManualAssignModal('${escapeAttr(a.id)}')">Manual Assign Guard</button>
+                  </div>
+                ` : ''}
+              </div>
+              ${treeHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function startAiForAlert(alertId) {
+      try {
+        state.expandedAlertIds.add(alertId);
+        const res = await apiFetch('/api/v1/alerts/' + encodeURIComponent(alertId) + '/start-ai', { method: 'POST', body: '{}' });
+        showToast('AI Calling started (' + res.mode.toUpperCase() + ' mode) for ' + res.shiftExternalId + ' — ' + res.queuedCount + ' guards queued. Watch outreach tree grow live.');
+        await refreshAlerts();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function stopAiForAlert(alertId) {
+      try {
+        await apiFetch('/api/v1/alerts/' + encodeURIComponent(alertId) + '/stop-ai', { method: 'POST', body: '{}' });
+        showToast('AI calling paused for alert.');
+        await refreshAlerts();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function confirmApprovalFromAlert(approvalId) {
+      try {
+        const res = await apiFetch('/api/v1/approvals/action', {
+          method: 'POST',
+          body: JSON.stringify({ action: 'APPROVE', approvalQueueId: approvalId })
+        });
+        showToast('Confirmed ' + res.assignedGuard + ' for ' + res.shiftExternalId + '. Teams & Outlook notifications (' + res.notifications.mode + ') sent.');
+        await refreshAlerts();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function openManualCallModal(alertId, preselectGuardId) {
+      const guards = (state.alertsData && state.alertsData.availableGuards) || [];
+      const opts = guards.map(g =>
+        `<option value="${escapeAttr(g.id)}" ${g.id === preselectGuardId ? 'selected' : ''}>${escapeHtml(g.name + ' (' + g.externalId + ' · ' + g.phone + ')')}</option>`
+      ).join('');
+      document.getElementById('manualModalTitle').textContent = 'Manual Dispatcher Call';
+      document.getElementById('manualModalBody').innerHTML = `
+        <form style="display:flex;flex-direction:column;gap:12px;" onsubmit="submitManualCall(event, '${escapeAttr(alertId)}')">
+          <div class="field-group">
+            <label for="mcGuard" class="field-label">Guard Contacted</label>
+            <select id="mcGuard" class="field-select">${opts}</select>
+          </div>
+          <div class="field-group">
+            <label for="mcOutcome" class="field-label">Call Outcome</label>
+            <select id="mcOutcome" class="field-select">
+              <option value="TENTATIVE_ACCEPT">Accepted (Yes)</option>
+              <option value="DECLINE">Declined (No)</option>
+              <option value="NO_ANSWER">No Answer</option>
+              <option value="VOICEMAIL_LEFT">Voicemail</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="mcNotes" class="field-label">Notes</label>
+            <input id="mcNotes" type="text" class="field-input" placeholder="Optional dispatcher notes">
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;">
+            <input id="mcAutoConfirm" type="checkbox" checked>
+            If Accepted, immediately confirm shift &amp; trigger Teams + Outlook notification
+          </label>
+          <button type="submit" class="btn btn-brand">Log Manual Call</button>
+        </form>
+      `;
+      document.getElementById('manualModal').classList.remove('hidden');
+    }
+
+    async function submitManualCall(e, alertId) {
+      e.preventDefault();
+      try {
+        const res = await apiFetch('/api/v1/alerts/' + encodeURIComponent(alertId) + '/manual-call', {
+          method: 'POST',
+          body: JSON.stringify({
+            personId: document.getElementById('mcGuard').value,
+            outcome: document.getElementById('mcOutcome').value,
+            notes: document.getElementById('mcNotes').value.trim(),
+            autoConfirm: document.getElementById('mcAutoConfirm').checked
+          })
+        });
+        closeModal('manualModal');
+        showToast(res.status === 'CONFIRMED'
+          ? 'Manual call accepted & confirmed. Teams + Outlook notifications dispatched.'
+          : 'Manual call logged to outreach tree.');
+        await refreshAlerts();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function openManualAssignModal(alertId) {
+      const guards = (state.alertsData && state.alertsData.availableGuards) || [];
+      const opts = guards.map(g =>
+        `<option value="${escapeAttr(g.id)}">${escapeHtml(g.name + ' (' + g.externalId + ' · ' + g.phone + ')')}</option>`
+      ).join('');
+      document.getElementById('manualModalTitle').textContent = 'Manual Override — Assign Guard';
+      document.getElementById('manualModalBody').innerHTML = `
+        <form style="display:flex;flex-direction:column;gap:12px;" onsubmit="submitManualAssign(event, '${escapeAttr(alertId)}')">
+          <div class="field-group">
+            <label for="maGuard" class="field-label">Select Guard</label>
+            <select id="maGuard" class="field-select">${opts}</select>
+          </div>
+          <div class="field-group">
+            <label for="maNotes" class="field-label">Override Note</label>
+            <input id="maNotes" type="text" class="field-input" placeholder="e.g., Manual override by dispatcher">
+          </div>
+          <button type="submit" class="btn btn-brand">Assign Guard &amp; Send Confirmation</button>
+        </form>
+      `;
+      document.getElementById('manualModal').classList.remove('hidden');
+    }
+
+    async function submitManualAssign(e, alertId) {
+      e.preventDefault();
+      try {
+        const res = await apiFetch('/api/v1/alerts/' + encodeURIComponent(alertId) + '/manual-assign', {
+          method: 'POST',
+          body: JSON.stringify({
+            personId: document.getElementById('maGuard').value,
+            notes: document.getElementById('maNotes').value.trim()
+          })
+        });
+        closeModal('manualModal');
+        showToast('Assigned ' + res.assignedGuard + ' to ' + res.shiftExternalId + '. Teams & Outlook confirmation (' + res.notifications.mode + ') dispatched.');
+        await refreshAlerts();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function openTranscriptModal(guardName, callLogId, alertId) {
+      let transcript = 'Transcript not available.';
+      if (alertId && state.alertsData) {
+        const a = state.alertsData.alerts.find(x => x.id === alertId);
+        const c = a && a.tree.contacted.find(x => x.callLogId === callLogId);
+        if (c && c.transcript) transcript = c.transcript;
+      } else {
+        const ap = state.approvals.find(x => x.callLogId === callLogId);
+        if (ap && ap.callLog && ap.callLog.transcript) transcript = ap.callLog.transcript;
+      }
+      document.getElementById('detailModalTitle').textContent = 'Call Transcript — ' + guardName;
+      document.getElementById('detailModalPre').textContent = transcript;
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    /* APPROVAL QUEUE (/queue) */
+    function setQueueFilter(mode) {
+      state.queueFilter = mode;
+      document.getElementById('queueFilterPending').className = 'btn btn-sm ' + (mode === 'PENDING' ? 'btn-brand' : 'btn-outline');
+      document.getElementById('queueFilterAll').className = 'btn btn-sm ' + (mode === 'ALL' ? 'btn-brand' : 'btn-outline');
+      renderQueueView();
+    }
+
+    async function refreshQueue(silent = false) {
+      try {
+        const [approvals, notifications] = await Promise.all([
+          apiFetch('/api/v1/approvals'),
+          apiFetch('/api/v1/notifications')
+        ]);
+        state.approvals = approvals;
+        state.notifications = notifications;
+        const pendingCount = approvals.filter(a => a.status === 'PENDING').length;
+        updateHeaderBadges(undefined, pendingCount);
+        renderQueueView();
+      } catch (err) {
+        if (!silent) showToast(err.message);
+      }
+    }
+
+    function renderQueueView() {
+      const items = state.queueFilter === 'PENDING'
+        ? state.approvals.filter(a => a.status === 'PENDING')
+        : state.approvals;
+      const list = document.getElementById('queueList');
+
+      if (items.length === 0) {
+        list.innerHTML = '<div class="surface-card" style="text-align:center;color:var(--text-secondary);padding:28px;">No shift confirmations in this view.</div>';
+      } else {
+        list.innerHTML = items.map(a => {
+          const isPending = a.status === 'PENDING';
+          return `
+            <article class="queue-card">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                  <strong style="font-size:18px;">${escapeHtml(a.person.name)}</strong>
+                  <span class="pill pill-neutral tabular">${escapeHtml(a.person.externalId)}</span>
+                  <span class="pill pill-blue">${escapeHtml(a.shift.siteCode)}</span>
+                </div>
+                <div style="font-size:13.5px;color:var(--text-secondary);display:flex;flex-direction:column;gap:3px;">
+                  <span><strong>Job ID:</strong> ${escapeHtml(a.shift.externalId)} (${escapeHtml(a.shift.shiftBand)})</span>
+                  <span class="tabular"><strong>Window:</strong> ${escapeHtml(a.shift.timeWindow)}</span>
+                  <span style="color:var(--brand-blue);font-weight:700;" class="tabular">Pay: $${a.shift.payRateHourly.toFixed(2)}/hr</span>
+                </div>
+              </div>
+              <div style="background:var(--bg-surface);border:1px solid var(--border-hairline);border-radius:10px;padding:12px;font-size:13.5px;">
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;">Call Summary (${escapeHtml(a.callLog.source)})</div>
+                <div>${escapeHtml(a.callLog.summary || 'Tentative acceptance recorded.')}</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;min-width:150px;">
+                ${isPending ? `
+                  <button type="button" class="btn btn-orange btn-sm" onclick="submitQueueAction('${escapeAttr(a.id)}', 'APPROVE')">Approve &amp; Notify</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="submitQueueAction('${escapeAttr(a.id)}', 'REJECT')">Reject</button>
+                ` : `
+                  <span class="pill ${a.status === 'APPROVED' ? 'pill-green' : 'pill-neutral'}" style="justify-content:center;">${escapeHtml(a.status)}</span>
+                  <span style="font-size:12px;color:var(--text-muted);text-align:center;">By ${escapeHtml(a.dispatcherName || '')}</span>
+                `}
+                <button type="button" class="btn btn-outline btn-sm" onclick="openTranscriptModal('${escapeAttr(a.person.name)}', '${escapeAttr(a.callLogId)}', '')">View Transcript</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('notifCountPill').textContent = state.notifications.length + ' Logged';
+      const tbody = document.getElementById('notificationsTableBody');
+      if (state.notifications.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:18px;">Confirm a shift to generate Teams Adaptive Card and Outlook Calendar/Email payloads.</td></tr>';
+      } else {
+        tbody.innerHTML = state.notifications.map((n, idx) => `
+          <tr>
+            <td><strong>${escapeHtml(n.channel)}</strong></td>
+            <td><span class="pill ${n.mode === 'MOCK' ? 'pill-amber' : 'pill-green'}">${escapeHtml(n.mode)}</span></td>
+            <td>${escapeHtml(n.recipient)}</td>
+            <td>${escapeHtml(n.subject)}</td>
+            <td><span class="pill pill-green">${escapeHtml(n.status)}</span></td>
+            <td class="tabular">${escapeHtml(n.createdAt)}</td>
+            <td><button type="button" class="btn btn-outline btn-sm" onclick="inspectNotification(${idx})">Inspect</button></td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function inspectNotification(idx) {
+      const n = state.notifications[idx];
+      if (!n) return;
+      document.getElementById('detailModalTitle').textContent = n.channel + ' Payload (' + n.mode + ')';
+      document.getElementById('detailModalPre').textContent = JSON.stringify(n.payload, null, 2);
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    async function submitQueueAction(approvalQueueId, action) {
+      try {
+        const res = await apiFetch('/api/v1/approvals/action', {
+          method: 'POST',
+          body: JSON.stringify({ action, approvalQueueId })
+        });
+        showToast(action === 'APPROVE'
+          ? 'Approved & confirmed. Teams Adaptive Card and Outlook Calendar/Email (' + res.notifications.mode + ') logged.'
+          : 'Declined and returned shift to open alerts.');
+        await refreshQueue();
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    async function resetMvpDemo() {
+      try {
+        await apiFetch('/api/v1/admin/reset-mvp-demo', { method: 'POST', body: '{}' });
+        state.expandedAlertIds.clear();
+        showToast('MVP sandbox reset to 1 site, 30 guards, and 4 open alerts.');
+        renderRoute(window.location.pathname);
+      } catch (err) {
+        showToast(err.message);
+      }
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function handleBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeModal('slotModal');
+        closeModal('manualModal');
+        closeModal('detailModal');
+      }
+    });
+    function showToast(msg) {
+      document.getElementById('statusToastText').textContent = msg;
+      document.getElementById('statusToast').classList.remove('hidden');
+    }
+    function hideToast() { document.getElementById('statusToast').classList.add('hidden'); }
+    function escapeHtml(val) {
+      return String(val ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function escapeAttr(val) { return escapeHtml(val).replace(/'/g, '&#39;'); }
+
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+    navigateTo(window.location.pathname + window.location.search, true);
+  </script>
+</body>
+</html>
