@@ -16,7 +16,8 @@ export const ConfigSchema = z.object({
   AUTH_JWT_SECRET: z.string().default("guardteck-mvp-dev-jwt-secret-change-in-prod"),
   MVP_ALLOW_ALL_SITES: z.coerce.boolean().default(true),
   TEST_DISPATCH_PHONE: z.string().default("+17789561186"),
-  MOCK_CALL_STEP_MS: z.coerce.number().default(1800),
+  MOCK_CALL_STEP_MS: z.coerce.number().default(4000),
+  MOCK_CALL_MAX_DURATION_SEC: z.coerce.number().default(12),
 
   DATABASE_URL: z.string().default("mysql://dispatch_user:dispatch_secure_pass@localhost:3306/automated_dispatch"),
 
