@@ -11,6 +11,15 @@ export const MVP_SITE = {
   colorBorder: "#bae6fd",
 };
 
+export const ALL_REFERENCE_SITES = [
+  MVP_SITE,
+  { code: "BBB", name: "Surrey Civic Plaza, Security Desk", region: "Surrey", colorBg: "#d1fae5", colorText: "#065f46", colorBorder: "#a7f3d0" },
+  { code: "CCC", name: "Victoria Inner Harbour Dock", region: "Victoria", colorBg: "#ede9fe", colorText: "#5b21b6", colorBorder: "#ddd6fe" },
+  { code: "DDD", name: "Kelowna Regional Health Campus", region: "Kelowna", colorBg: "#fef3c7", colorText: "#92400e", colorBorder: "#fde68a" },
+  { code: "EEE", name: "Burnaby Corporate Campus, Tower A", region: "Burnaby", colorBg: "#ffe4e6", colorText: "#9f1239", colorBorder: "#fecdd3" },
+  { code: "FFF", name: "New Westminster Transit Concierge", region: "New Westminster", colorBg: "#e2e8f0", colorText: "#1e293b", colorBorder: "#cbd5e1" },
+];
+
 const FIRST_NAMES = [
   "Manbir", "Elena", "David", "Claire", "Robert", "Priya", "Hannah", "Lucas",
   "Nathan", "Sofia", "Ethan", "Maya", "Owen", "Chloe", "Liam", "Zoe",
@@ -337,18 +346,23 @@ export async function ensureDatabaseSchemaAndSeed(forceReset = false): Promise<v
     });
   }
 
-  // 2. Seed Single MVP Site (AAA)
-  const siteRow = await prisma.site.upsert({
-    where: { code: MVP_SITE.code },
-    create: MVP_SITE,
-    update: {
-      name: MVP_SITE.name,
-      region: MVP_SITE.region,
-      colorBg: MVP_SITE.colorBg,
-      colorText: MVP_SITE.colorText,
-      colorBorder: MVP_SITE.colorBorder,
-    },
-  });
+  // 2. Seed all 6 Reference Sites for dropdown filtering (MVP guards & shifts focus strictly on AAA)
+  let siteRow = null as Awaited<ReturnType<typeof prisma.site.upsert>> | null;
+  for (const s of ALL_REFERENCE_SITES) {
+    const upserted = await prisma.site.upsert({
+      where: { code: s.code },
+      create: s,
+      update: {
+        name: s.name,
+        region: s.region,
+        colorBg: s.colorBg,
+        colorText: s.colorText,
+        colorBorder: s.colorBorder,
+      },
+    });
+    if (s.code === MVP_SITE.code) siteRow = upserted;
+  }
+  if (!siteRow) throw new Error("Failed to seed MVP primary site AAA");
 
   // 3. Seed DispatcherAccess Policies (Admin & Dispatcher test identities)
   await prisma.dispatcherAccess.upsert({

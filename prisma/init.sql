@@ -42,7 +42,12 @@ CREATE TABLE IF NOT EXISTS Site (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT IGNORE INTO Site (id, code, name, region, colorBg, colorText, colorBorder) VALUES
-  (UUID(), 'AAA', 'Vancouver Harbour Terminal, Gate B', 'Vancouver', '#e0f2fe', '#0369a1', '#bae6fd');
+  (UUID(), 'AAA', 'Vancouver Harbour Terminal, Gate B', 'Vancouver', '#e0f2fe', '#0369a1', '#bae6fd'),
+  (UUID(), 'BBB', 'Surrey Civic Plaza, Security Desk', 'Surrey', '#d1fae5', '#065f46', '#a7f3d0'),
+  (UUID(), 'CCC', 'Victoria Inner Harbour Dock', 'Victoria', '#ede9fe', '#5b21b6', '#ddd6fe'),
+  (UUID(), 'DDD', 'Kelowna Regional Health Campus', 'Kelowna', '#fef3c7', '#92400e', '#fde68a'),
+  (UUID(), 'EEE', 'Burnaby Corporate Campus, Tower A', 'Burnaby', '#ffe4e6', '#9f1239', '#fecdd3'),
+  (UUID(), 'FFF', 'New Westminster Transit Concierge', 'New Westminster', '#e2e8f0', '#1e293b', '#cbd5e1');
 
 CREATE TABLE IF NOT EXISTS PersonSiteTraining (
   id VARCHAR(36) PRIMARY KEY,
