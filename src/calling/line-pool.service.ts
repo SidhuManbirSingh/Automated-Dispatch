@@ -19,6 +19,28 @@ export const TOLL_FREE_CHANNELS: LineChannel[] = [
 
 export class LinePoolService {
   private lastDispatchAtMs = 0;
+  private reaperTimer: NodeJS.Timeout | null = null;
+
+  /**
+   * Starts a background interval reaper (every 5s) that cuts expired/timed-out line leases
+   * so outbound lines never remain permanently Busy.
+   */
+  public startReaper(): void {
+    if (this.reaperTimer) return;
+    this.reaperTimer = setInterval(() => {
+      void this.reapExpiredLeases().catch((err) =>
+        logger.warn({ err }, "Line lease reaper tick failed")
+      );
+    }, 5000);
+    this.reaperTimer.unref();
+  }
+
+  public stopReaper(): void {
+    if (this.reaperTimer) {
+      clearInterval(this.reaperTimer);
+      this.reaperTimer = null;
+    }
+  }
 
   /**
    * Enforces leaky-bucket carrier pacing (default 1,200ms = <= 0.83 CPS, safely under Twilio's 1.0 CPS limit).
@@ -34,18 +56,39 @@ export class LinePoolService {
   }
 
   /**
-   * Reaps expired leases (> 6 minutes old) so abandoned calls never block the 5-line pool.
+   * Reaps expired leases so timed-out or abandoned calls automatically disconnect and free their line.
    */
   public async reapExpiredLeases(): Promise<number> {
     const now = new Date();
-    const res = await prisma.activeLineLease.updateMany({
+    const expired = await prisma.activeLineLease.findMany({
       where: {
         releasedAt: null,
         expiresAt: { lte: now },
       },
+      select: { id: true, callId: true },
+    });
+    if (expired.length === 0) return 0;
+
+    await prisma.activeLineLease.updateMany({
+      where: { id: { in: expired.map((e) => e.id) } },
       data: { releasedAt: now },
     });
-    return res.count;
+
+    await prisma.callLog.updateMany({
+      where: {
+        id: { in: expired.map((e) => e.callId) },
+        status: { in: ["INITIATED", "RINGING", "IN_PROGRESS"] },
+      },
+      data: {
+        status: "NO_ANSWER",
+        outcome: "NO_ANSWER",
+        endedAt: now,
+        summary: "Call automatically disconnected after max line duration timer elapsed.",
+      },
+    });
+
+    logger.info({ reapedCount: expired.length }, "Auto-cut expired outbound line leases");
+    return expired.length;
   }
 
   /**
@@ -67,7 +110,12 @@ export class LinePoolService {
     const free = TOLL_FREE_CHANNELS.find((ch) => !usedSet.has(ch.index));
     if (!free) return null;
 
-    const expiresAt = new Date(Date.now() + config.MAX_CALL_DURATION_MINUTES * 60 * 1000);
+    // In mock dry-run mode, cap lease lifetime to MOCK_CALL_MAX_DURATION_SEC (e.g. 12s) so calls auto-cut cleanly
+    const ttlMs =
+      config.CALLING_MODE === "mock"
+        ? config.MOCK_CALL_MAX_DURATION_SEC * 1000
+        : config.MAX_CALL_DURATION_MINUTES * 60 * 1000;
+    const expiresAt = new Date(Date.now() + ttlMs);
     await prisma.activeLineLease.create({
       data: {
         callId: params.callId,
@@ -142,6 +190,7 @@ export class LinePoolService {
       const sh = shiftMap.get(lease.shiftId);
       const pr = personMap.get(lease.personId);
       const durationSeconds = Math.max(1, Math.floor((Date.now() - lease.acquiredAt.getTime()) / 1000));
+      const remainingSeconds = Math.max(0, Math.ceil((lease.expiresAt.getTime() - Date.now()) / 1000));
       return {
         channelIndex: ch.index,
         lineLabel: ch.lineLabel,
@@ -153,6 +202,7 @@ export class LinePoolService {
         guardExternalId: pr?.externalId ?? lease.personId,
         guardName: pr ? `${pr.firstName} ${pr.lastName}` : "Officer",
         durationSeconds,
+        remainingSeconds,
         callId: lease.callId,
       };
     });

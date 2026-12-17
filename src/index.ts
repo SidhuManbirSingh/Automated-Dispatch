@@ -3,6 +3,7 @@ import { config } from "./config";
 import { logger } from "./lib/logger";
 import { checkDatabaseConnection } from "./lib/prisma";
 import { ensureDatabaseSchemaAndSeed } from "./lib/seed-db";
+import { linePoolService } from "./calling/line-pool.service";
 
 async function main() {
   const app = buildApp();
@@ -11,6 +12,7 @@ async function main() {
   if (dbConnected) {
     logger.info("MySQL Database connected successfully via Prisma ORM");
     await ensureDatabaseSchemaAndSeed();
+    linePoolService.startReaper();
   } else {
     logger.fatal("MySQL Database connection failed. Ensure MySQL 8 is running and DATABASE_URL is valid.");
     process.exit(1);
@@ -37,6 +39,7 @@ async function main() {
   const shutdown = async (signal: string) => {
     logger.info({ signal }, "Received shutdown signal, terminating server gracefully...");
     try {
+      linePoolService.stopReaper();
       await app.close();
       logger.info("HTTP server closed.");
       process.exit(0);
